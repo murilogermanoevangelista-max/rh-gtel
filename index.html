@@ -17487,14 +17487,27 @@ function ctrExameJaOcorreu(c){
   return c.data_exame<=ctrHojeISO();
 }
 
+function ctrAsoOk(c){const d=c.documentos||{};return d.aso==='ok'||d.aso===true;}
+// Etapa ATUAL do candidato: cada pessoa cai em UMA só etapa — a mais avançada que ela já atingiu.
+// (Antes cada etapa era um teste independente, então quem já estava no DP continuava sendo
+// contado em "Exame Realizado" por não ter o ASO marcado.)
+function ctrEtapaAtual(c){
+  if(c.data_envio_dp)return'envio_dp';
+  if(c.data_aprovacao_diretoria)return'aprovacao_diretoria';
+  if(c.data_documentos_portal)return'documentos_portal';
+  if(ctrDocsPct(c).pct>=100)return'aguardando_cadastro_portal';
+  if(ctrAsoOk(c))return'aso_liberado';
+  if(ctrExameJaOcorreu(c))return'exame_realizado';
+  return'aguardando_exame';
+}
 const CTR_ETAPAS=[
-  {key:'aguardando_exame',label:'Aguardando Exame',test:c=>!ctrExameJaOcorreu(c),icon:'ti-hourglass'},
-  {key:'exame_realizado',label:'Exame Realizado',test:c=>{const d=c.documentos||{};const asoOk=d.aso==='ok'||d.aso===true;return ctrExameJaOcorreu(c)&&!asoOk;},icon:'ti-stethoscope'},
-  {key:'aso_liberado',label:'ASO Liberado',test:c=>{const d=c.documentos||{};const asoOk=d.aso==='ok'||d.aso===true;return asoOk&&ctrDocsPct(c).pct<100&&!c.data_documentos_portal;},icon:'ti-medical-cross'},
-  {key:'aguardando_cadastro_portal',label:'Aguard. Cadastro Portal RH',test:c=>ctrDocsPct(c).pct>=100&&!c.data_documentos_portal,icon:'ti-clipboard-check'},
-  {key:'documentos_portal',label:'Documentos Portal',test:c=>!!c.data_documentos_portal&&!c.data_aprovacao_diretoria,icon:'ti-file-upload'},
-  {key:'aprovacao_diretoria',label:'Aprovação Diretoria',test:c=>!!c.data_aprovacao_diretoria&&!c.data_envio_dp,icon:'ti-stamp'},
-  {key:'envio_dp',label:'Envio DP → Registro',test:c=>!!c.data_envio_dp,icon:'ti-send'},
+  {key:'aguardando_exame',label:'Aguardando Exame',test:c=>ctrEtapaAtual(c)==='aguardando_exame',icon:'ti-hourglass'},
+  {key:'exame_realizado',label:'Exame Realizado',test:c=>ctrEtapaAtual(c)==='exame_realizado',icon:'ti-stethoscope'},
+  {key:'aso_liberado',label:'ASO Liberado',test:c=>ctrEtapaAtual(c)==='aso_liberado',icon:'ti-medical-cross'},
+  {key:'aguardando_cadastro_portal',label:'Aguard. Cadastro Portal RH',test:c=>ctrEtapaAtual(c)==='aguardando_cadastro_portal',icon:'ti-clipboard-check'},
+  {key:'documentos_portal',label:'Documentos Portal',test:c=>ctrEtapaAtual(c)==='documentos_portal',icon:'ti-file-upload'},
+  {key:'aprovacao_diretoria',label:'Aprovação Diretoria',test:c=>ctrEtapaAtual(c)==='aprovacao_diretoria',icon:'ti-stamp'},
+  {key:'envio_dp',label:'Envio DP → Registro',test:c=>ctrEtapaAtual(c)==='envio_dp',icon:'ti-send'},
   {key:'integracao_prevista',label:'Aguardando Integração',test:c=>c.status==='aguardando_integracao',icon:'ti-calendar-event',todosStatus:true},
   {key:'integracao_liberada',label:'Integração Liberada',test:c=>c.status==='integracao_liberada',icon:'ti-lock-open',todosStatus:true},
 ];
