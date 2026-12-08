@@ -339,7 +339,7 @@ input:focus,select:focus{border-color:var(--primary)}
 <div class="login-screen" id="login-screen">
   <div class="login-card">
     <div class="login-logo"><span class="logo-gtel">GTEL</span> Obras</div>
-    <div class="login-sub">Gestão de Obras e Colaboradores <span style="opacity:.6;font-size:11px">· versão 08/12/2026-a</span></div>
+    <div class="login-sub">Gestão de Obras e Colaboradores <span style="opacity:.6;font-size:11px">· versão 08/12/2026-c</span></div>
     <div class="login-error" id="login-erro"></div>
     <div class="login-field">
       <label>Usuário</label>
@@ -356,7 +356,7 @@ input:focus,select:focus{border-color:var(--primary)}
 <aside class="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-logo"><span class="logo-gtel">GTEL</span> Obras</div>
-    <div class="sidebar-sub">Gestão de Obras e Colaboradores</div><div class="sidebar-sub" style="opacity:.55;font-size:10px;margin-top:2px">versão 08/12/2026-a</div>
+    <div class="sidebar-sub">Gestão de Obras e Colaboradores</div><div class="sidebar-sub" style="opacity:.55;font-size:10px;margin-top:2px">versão 08/12/2026-c</div>
   </div>
   <div style="padding:10px 12px 0"><button onclick="bgAbrir()" style="width:100%;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer"><i class="ti ti-search"></i><span style="flex:1;text-align:left;opacity:.85">Buscar…</span><span style="opacity:.6;font-size:11px">Ctrl+K</span></button></div>
   <div class="sidebar-obra-filter">
@@ -707,7 +707,7 @@ function setGlobalObraFiltro(obraId){
   prestadoresFiltroObra=obraId||''; // prestadores
   prestadoresFiltroObraTocado=false; // troca no menu lateral sempre prevalece sobre escolha local antiga
   // re-renderizar a aba atual
-  const pageMap={funcionarios:renderFuncionarios,experiencia:renderExperiencia,folgas:renderFolgas,ferias:renderFerias,alojamentos:renderAlojamentos,efetivo:renderEfetivo,dashboard:renderDashboard,pendencias:renderPendenciasCentral,'relatorio-adm':renderRelatorioADM,prestadores:renderPrestadores,contratacoes:renderContratacoes,'notas-remessa':renderRemessas};
+  const pageMap={funcionarios:renderFuncionarios,experiencia:renderExperiencia,folgas:renderFolgas,ferias:renderFerias,alojamentos:renderAlojamentos,efetivo:renderEfetivo,dashboard:renderDashboard,pendencias:renderPendenciasCentral,'relatorio-adm':renderRelatorioADM,prestadores:renderPrestadores,contratacoes:renderContratacoes,'notas-remessa':renderRemessas,locacoes:renderLocacoes};
   if(pageMap[currentPage]) pageMap[currentPage]();
 }
 
@@ -1270,6 +1270,7 @@ const MODULOS=[
   {page:'pcmso-pgr',grupo:'patrimonio',icone:'ti-stethoscope',nome:'PCMSO / PGR',desc:'Documentos por obra e datas de atualização'},
   {page:'ativos-imobilizados',grupo:'patrimonio',icone:'ti-package',nome:'Ativo GTEL',desc:'Ferramentas e equipamentos'},
   {page:'notas-remessa',grupo:'patrimonio',icone:'ti-file-export',nome:'Notas de Remessa',desc:'Materiais e equipamentos enviados às obras'},
+  {page:'locacoes',grupo:'patrimonio',icone:'ti-forklift',nome:'Locações',desc:'Equipamentos alugados de terceiros'},
   {page:'procedimentos',grupo:'patrimonio',icone:'ti-file-text',nome:'Procedimentos',desc:'Procedimentos e formulários'},
   {page:'pendencias',grupo:'admin',icone:'ti-bell-ringing',nome:'Central de Pendências',desc:'Tudo que precisa de ação, por obra'},
   {page:'relatorio-adm',grupo:'admin',icone:'ti-report-analytics',nome:'Relatório mensal ADM',desc:'Indicadores por obra para a gestão',somenteRelatorio:true},
@@ -1481,6 +1482,7 @@ async function showPage(page){
     else if(page==='veiculos'){await loadVeiculos();renderVeiculos();verificarKmAtrasadaVeiculos();}
     else if(page==='ativos-imobilizados'){await loadAtivosImobilizados();await loadFornecedores();renderAtivosImobilizados();}
     else if(page==='notas-remessa'){await remCarregar();renderRemessas();}
+    else if(page==='locacoes'){locF={busca:'',tipo:'',forn:'',sit:'ativas',card:''};await locCarregar();renderLocacoes();}
     else if(page==='procedimentos'){procTipoAberto='';procBusca='';procFiltroSemArquivo=false;await loadProcedimentos();renderProcedimentos();}
     else if(page==='grd'){await loadGRD();renderGRD();}
     else if(page==='cronograma'){cronoFiltroStatus=null;await cronoCarregarTudo();renderCronograma();}
@@ -2642,7 +2644,7 @@ async function remPosGravacaoAtivos(nota,criados,encontrados){
 const BACKUP_TABELAS=['remessas','remessa_itens','remessa_movimentos','auxilio_hosp_excecoes','auxilio_hosp_solicitacoes','auxilio_hosp_itens','auxilio_hosp_pendencias','mobilizacao_fornecedores','alojamentos','alojamentos_contas','alojamentos_relatorios','ativos_imob_fotos','ativos_imob_responsaveis','ativos_imobilizados',
   'contratacoes','contratacoes_prospeccoes','contratacoes_vagas','cronograma_entregas','cronograma_permissoes','cronograma_tarefas','efetivo_he','efetivo_horas','efetivo_presenca','empresas','ferias',
   'folgas','folgas_ciclos','folgas_translados','fornecedor_orcamentos','fornecedores','funcionarios','funcoes','grd','grd_importacoes','grd_obra_mapa',
-  'matriz_contatos','mobilizacao_casas','mobilizacao_itens','mobilizacao_modelo','mobilizacoes','desmobilizacoes','desmobilizacao_itens','movimentacoes_historico','obras','prestadores','prestadores_presenca','procedimentos','procedimentos_anexos','procedimentos_versoes','salarios_versoes','salarios_itens',
+  'locacoes','matriz_contatos','mobilizacao_casas','mobilizacao_itens','mobilizacao_modelo','mobilizacoes','desmobilizacoes','desmobilizacao_itens','movimentacoes_historico','obras','prestadores','prestadores_presenca','procedimentos','procedimentos_anexos','procedimentos_versoes','salarios_versoes','salarios_itens',
   'treinamentos','usuarios_acesso','veiculos','veiculos_abastecimentos','veiculos_condutores','veiculos_km','veiculos_movimentacoes','veiculos_revisoes'];
 const BACKUP_DIAS=7;
 const BACKUP_KEY='gtel_ultimo_backup';
@@ -6984,7 +6986,8 @@ function trDeslocamentos(){
     });
   });
   let l=out;
-  if(transladoObraFiltro)l=l.filter(d=>String(d.obra?.id||'')===String(transladoObraFiltro));
+  const obraSel=globalObraFiltro||transladoObraFiltro; // o filtro do menu lateral tem prioridade
+  if(obraSel)l=l.filter(d=>String(d.obra?.id||'')===String(obraSel));
   if(transladoBusca){
     const b=transladoBusca.toLowerCase();
     l=l.filter(d=>d.nome.toLowerCase().includes(b)||String(d.termo.func_matricula||'').includes(b));
@@ -7135,7 +7138,7 @@ function renderFolgasTranslados(){
   const por={hoje:[],semana:[],proxima:[],depois:[]};
   futuros.forEach(d=>por[trPeriodoDe(d.data,p)].push(d));
   const alertas=trAlertas(lista,p);
-  const obraOpts=obras.map(o=>`<option value="${o.id}" ${transladoObraFiltro===String(o.id)?'selected':''}>${o.codigo?o.codigo+' — ':''}${o.nome||''}</option>`).join('');
+  const obraOpts=obras.map(o=>`<option value="${o.id}" ${String(globalObraFiltro||transladoObraFiltro)===String(o.id)?'selected':''}>${o.codigo?o.codigo+' — ':''}${o.nome||''}</option>`).join('');
   const nPessoas=new Set(futuros.map(d=>d.termo.id)).size;
   const card=(k,cor)=>`<div class="metric-card ${cor||''}" style="cursor:pointer;border-color:${transladoPeriodo===k?'var(--primary)':'var(--border)'}" onclick="transladoPeriodo=transladoPeriodo==='${k}'?'':'${k}';transladoVisao='agenda';renderFolgasTranslados()"><div class="metric-label">${TR_PER_ROT[k]}</div><div class="metric-value">${por[k].length}</div></div>`;
   let corpo='';
@@ -7177,7 +7180,7 @@ function renderFolgasTranslados(){
         <div class="exp-tab ${transladoVisao==='agenda'?'active':''}" onclick="transladoVisao='agenda';renderFolgasTranslados()">Programação dia a dia</div>
       </div>
       <div class="search-box"><i class="ti ti-search"></i><input placeholder="Buscar funcionário..." value="${escHtml(transladoBusca)}" oninput="transladoBusca=this.value;if(!_buscaHandlers.translados)_buscaHandlers.translados=makeBuscaHandler(v=>transladoBusca=v,renderFolgasTranslados,300);_buscaHandlers.translados(this.value);this.focus()"></div>
-      <select class="filter-select" onchange="transladoObraFiltro=this.value;renderFolgasTranslados()"><option value="">Todas as obras</option>${obraOpts}</select>
+      <select class="filter-select" ${globalObraFiltro?'disabled title="Obra definida no filtro do menu lateral"':''} onchange="transladoObraFiltro=this.value;renderFolgasTranslados()"><option value="">Todas as obras</option>${obraOpts}</select>
       ${transladoPeriodo?`<button class="btn btn-sm" onclick="transladoPeriodo='';renderFolgasTranslados()"><i class="ti ti-x"></i> ${TR_PER_ROT[transladoPeriodo]}</button>`:''}
       <button class="btn btn-sm" onclick="transladoObraFiltro='';transladoBusca='';transladoPeriodo='';renderFolgasTranslados()"><i class="ti ti-x"></i> Limpar</button>
     </div>
@@ -23871,6 +23874,211 @@ if(checkSessao()){
   document.getElementById('login-screen').style.display='flex';
 }
 
+// ══════════════ LOCAÇÕES — equipamentos alugados de terceiros (não são Ativo GTEL) ══════════════
+// Tabela: locacoes (script locacoes.sql). Arquivos: bucket ativos-imobilizados, pasta locacoes/.
+const LOC_AVISO_DIAS=15;
+const LOC_TIPOS=['Plataforma elevatória','Caminhão Munk','Retroescavadeira','Empilhadeira','Impressora','Rádio','Gerador','Container'];
+const LOC_ANEXOS=[['anexo_pedido','Pedido de compra'],['anexo_remessa','Nota de remessa'],['anexo_fotos','Relatório fotográfico (entrega)']];
+const LOC_ANEXOS_DEV=[['anexo_dev_nota','Nota de devolução'],['anexo_dev_fotos','Fotos da devolução']];
+let locLista=[],locErro=null,locSelId=null,locF={busca:'',tipo:'',forn:'',sit:'ativas',card:''};
+async function locCarregar(){
+  const r=await pagAll(()=>sb.from('locacoes').select('*').order('data_fim'));
+  locErro=r.error?(/locacoes|schema cache|does not exist|relation/i.test(r.error.message||'')?'A tabela de Locações ainda não existe. Rode o arquivo locacoes.sql no Supabase (SQL Editor) e recarregue.':'Erro ao carregar: '+r.error.message):null;
+  let l=r.error?[]:(r.data||[]);
+  l=l.filter(x=>!obraEncerrada(x.obra_id));
+  if(obrasPermitidasIds)l=l.filter(x=>x.obra_id&&obrasPermitidasIds.has(String(x.obra_id)));
+  locLista=l;
+}
+function locObraNome(id){const o=(obrasTodas&&obrasTodas.length?obrasTodas:obras).find(x=>String(x.id)===String(id));return o?[o.codigo,o.nome].filter(Boolean).join(' — '):'—';}
+function locSit(x){
+  if(x.data_devolucao)return{k:'devolvida',t:'Devolvido',bg:'var(--bg)',c:'var(--text-muted)'};
+  const d=mobDias(x.data_fim);
+  if(d!==null&&d<0)return{k:'vencida',t:'Vencido há '+(-d)+(d===-1?' dia':' dias'),bg:'var(--danger-light)',c:'#A32C2B'};
+  if(d!==null&&d<=LOC_AVISO_DIAS)return{k:'vencendo',t:d===0?'Vence hoje':'Vence em '+d+(d===1?' dia':' dias'),bg:'var(--accent-light)',c:'#8A4300'};
+  return{k:'emdia',t:'Em dia',bg:'var(--success-light)',c:'var(--success)'};
+}
+function locFaltaAnexo(x){return(x.data_devolucao?LOC_ANEXOS.concat(LOC_ANEXOS_DEV):LOC_ANEXOS).some(([k])=>!x[k]);}
+function locDaObra(){return globalObraFiltro?locLista.filter(x=>String(x.obra_id)===String(globalObraFiltro)):locLista;}
+function locFiltrada(){
+  const q=_semAcento(locF.busca).trim();
+  return locDaObra().filter(x=>{
+    if(locF.card==='vencendo'||locF.card==='vencida'){if(locSit(x).k!==locF.card)return false;}
+    else if(locF.card==='anexo'){if(x.data_devolucao||!locFaltaAnexo(x))return false;}
+    else if(locF.sit==='ativas'?!!x.data_devolucao:(locF.sit==='devolvidas'&&!x.data_devolucao))return false;
+    if(locF.tipo&&x.tipo!==locF.tipo)return false;
+    if(locF.forn&&x.locadora_nome!==locF.forn)return false;
+    return!q||_semAcento([x.tipo,x.descricao,x.locadora_nome,x.numero_serie,x.patrimonio,x.pedido_compra,x.responsavel,locObraNome(x.obra_id)].join(' ')).includes(q);
+  });
+}
+function locSet(k,v){locF[k]=v;if(k==='sit')locF.card='';if(k==='busca')locPintar();else renderLocacoes();}
+function locCard(k){locF.card=locF.card===k?'':k;renderLocacoes();}
+function renderLocacoes(){
+  const el=document.getElementById('main-content');
+  if(locErro){el.innerHTML=`<div class="page-header"><div><div class="page-title"><i class="ti ti-forklift"></i> Locações</div></div></div><div class="empty-state"><i class="ti ti-database-off"></i><div>${escHtml(locErro)}</div></div>`;return;}
+  const base=locDaObra(),ativas=base.filter(x=>!x.data_devolucao);
+  const card=(k,l,v,cor)=>`<div class="metric-card" style="cursor:pointer;border-color:${locF.card===k&&k?'var(--primary)':'var(--border)'}" onclick="locCard('${k}')"><div class="metric-label">${l}</div><div class="metric-value" style="color:${cor}">${v}</div></div>`;
+  const opts=(lista,sel)=>lista.map(v=>`<option value="${escHtml(v)}" ${sel===v?'selected':''}>${escHtml(v)}</option>`).join('');
+  const unicos=k=>[...new Set(base.map(x=>x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  el.innerHTML=`
+    <div class="page-header"><div><div class="page-title"><i class="ti ti-forklift"></i> Locações</div><div class="page-subtitle">Equipamentos alugados de terceiros</div></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="locExportarExcel()"><i class="ti ti-file-type-xls"></i> Excel</button><button class="btn btn-primary" onclick="locModal()"><i class="ti ti-plus"></i> Nova locação</button></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px">
+      ${card('','Locados agora',ativas.length,'var(--navy)')}${card('vencendo','Vencem em '+LOC_AVISO_DIAS+' dias',ativas.filter(x=>locSit(x).k==='vencendo').length,'#8A4300')}
+      ${card('vencida','Vencidos sem devolução',ativas.filter(x=>locSit(x).k==='vencida').length,'var(--danger)')}${card('anexo','Sem algum anexo',ativas.filter(locFaltaAnexo).length,'var(--navy)')}</div>
+    <div class="filters">
+      <div class="search-box"><i class="ti ti-search"></i><input placeholder="Buscar equipamento, locadora, série, patrimônio ou pedido..." value="${escHtml(locF.busca)}" oninput="locSet('busca',this.value)"></div>
+      <select class="filter-select" onchange="locSet('tipo',this.value)"><option value="">Todos os tipos</option>${opts(unicos('tipo'),locF.tipo)}</select>
+      <select class="filter-select" onchange="locSet('forn',this.value)"><option value="">Todas as locadoras</option>${opts(unicos('locadora_nome'),locF.forn)}</select>
+      <select class="filter-select" onchange="locSet('sit',this.value)">${[['ativas','Em locação'],['devolvidas','Devolvidos'],['todas','Todos']].map(([v,l])=>`<option value="${v}" ${locF.sit===v?'selected':''}>${l}</option>`).join('')}</select>
+    </div>
+    <div id="loc-corpo"></div>`;
+  locPintar();
+}
+function locPintar(){
+  const box=document.getElementById('loc-corpo');if(!box)return;
+  const l=locFiltrada();
+  if(!l.length){box.innerHTML=`<div class="empty-state"><i class="ti ti-forklift"></i><div>${locDaObra().length?'Nenhuma locação com esses filtros':'Nenhuma locação cadastrada'+(globalObraFiltro?' nesta obra':'')}</div></div>`;return;}
+  const sel=l.find(x=>String(x.id)===String(locSelId))||l[0];locSelId=sel.id;
+  const chip=s=>`<span class="badge" style="background:${s.bg};color:${s.c};white-space:nowrap">${s.t}</span>`;
+  const tipos=[...new Set(l.map(x=>x.tipo))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const lista=tipos.map(t=>{const g=l.filter(x=>x.tipo===t);return`<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px"><span>${escHtml(t)}</span><span>${g.length}</span></div>`+g.map(x=>{const on=x.id===sel.id;return`<div onclick="locSelId='${x.id}';locPintar()" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;margin-bottom:6px;border-radius:8px;cursor:pointer;border:1px solid ${on?'var(--primary)':'var(--border)'};background:${on?'var(--primary)':'#fff'};color:${on?'#fff':'var(--text)'}"><div style="min-width:0"><div style="font-weight:700;font-size:13px">${escHtml(x.descricao)}${x.quantidade>1?' · '+x.quantidade+' un.':''}</div><div style="font-size:11.5px;opacity:.8">${escHtml(x.locadora_nome||'—')}${globalObraFiltro?'':' · '+escHtml(locObraNome(x.obra_id))}</div></div>${chip(locSit(x))}</div>`;}).join('');}).join('');
+  const x=sel,s=locSit(x);
+  const kv=(r,v)=>`<div><div style="font-size:11px;color:var(--text-muted)">${r}</div><div style="font-weight:600;font-size:13.5px">${escHtml(v||'—')}</div></div>`;
+  const anexo=([k,rot])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:8px 12px"><div style="font-size:13px;font-weight:600">${rot}<div style="font-size:11.5px;color:${x[k]?'var(--success)':'var(--danger)'}">${x[k]?'Anexado':'Falta anexar'}</div></div>
+    <div style="display:flex;gap:6px">${x[k]?`<a class="btn btn-sm" href="${escHtml(x[k])}" target="_blank" rel="noopener">Abrir</a>`:''}<label class="btn btn-sm" style="cursor:pointer;margin:0">${x[k]?'Trocar':'Anexar'}<input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="locAnexar('${x.id}','${k}',this)"></label></div></div>`;
+  const hist=(Array.isArray(x.historico)?x.historico:[]).slice().reverse().map(h=>`<div style="padding:2px 0">${_isoParaBr(h.em)} · ${escHtml(h.texto)}${h.anexo?` · <a href="${escHtml(h.anexo)}" target="_blank" rel="noopener">pedido anterior</a>`:''}${h.usuario?' · '+escHtml(h.usuario):''}</div>`).join('');
+  const sec=t=>`<div style="font-size:12px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:10px">${t}</div>`;
+  const painel=`<div style="background:#243244;color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong>${escHtml(x.descricao)}</strong>${chip(s)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm" onclick="locModal('${x.id}')"><i class="ti ti-edit"></i> Editar</button>${x.data_devolucao?`<button class="btn btn-sm" onclick="locDesfazerDevolucao('${x.id}')">Desfazer devolução</button>`:`<button class="btn btn-sm" onclick="locModalRenovar('${x.id}')"><i class="ti ti-refresh"></i> Renovar</button><button class="btn btn-sm" onclick="locModalDevolver('${x.id}')"><i class="ti ti-truck-return"></i> Devolver</button>`}${currentUser?.perfil==='admin'?`<button class="btn btn-sm btn-danger" onclick="locExcluir('${x.id}')" title="Excluir"><i class="ti ti-trash"></i></button>`:''}</div></div>
+    <div style="padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+      ${kv('Empresa locadora',x.locadora_nome)}${kv('Obra',locObraNome(x.obra_id))}${kv('Pedido de compra',x.pedido_compra)}${kv('Número de série',x.numero_serie)}${kv('Patrimônio da locadora',x.patrimonio)}${kv('Valor mensal',x.valor_mensal!=null?'R$ '+Number(x.valor_mensal).toLocaleString('pt-BR',{minimumFractionDigits:2}):'')}
+      ${kv('Início',_isoParaBr(x.data_inicio))}${kv('Fim previsto',_isoParaBr(x.data_fim))}${kv('Quantidade',String(x.quantidade||1))}${kv('Responsável na obra',x.responsavel)}${x.data_devolucao?kv('Devolvido em',_isoParaBr(x.data_devolucao)):''}${x.observacao?kv('Observação',x.observacao):''}</div>
+    <div style="border-top:1px solid var(--border);padding:14px 18px">${sec('Anexos')}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px">${(x.data_devolucao?LOC_ANEXOS.concat(LOC_ANEXOS_DEV):LOC_ANEXOS).map(anexo).join('')}</div></div>
+    <div style="border-top:1px solid var(--border);padding:14px 18px;font-size:12.5px;color:var(--text-muted)">${sec('Histórico')}${hist||'—'}</div>`;
+  box.innerHTML=`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1 1 280px;max-width:360px">${lista}</div><div style="flex:999 1 460px;min-width:0;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden">${painel}</div></div>`;
+}
+async function locSubir(id,campo,file){
+  const path=`locacoes/${id}/${campo}_${Date.now()}_${sanitizeFilename(file.name)}`;
+  const{error}=await sb.storage.from('ativos-imobilizados').upload(path,file,{upsert:true,contentType:file.type||undefined});
+  if(error){showToast('Erro no upload: '+error.message,'error');return null;}
+  return sb.storage.from('ativos-imobilizados').getPublicUrl(path).data.publicUrl;
+}
+async function locGravar(id,dados,msg){
+  const{error}=await sb.from('locacoes').update(dados).eq('id',id);
+  if(error){showToast('Erro: '+error.message,'error');return false;}
+  await locCarregar();renderLocacoes();showToast(msg);return true;
+}
+async function locAnexar(id,campo,input){
+  const f=input.files&&input.files[0];if(!f)return;
+  const url=await locSubir(id,campo,f);if(url)await locGravar(id,{[campo]:url},'Arquivo anexado!');
+}
+function locHist(x,texto,extra){return(Array.isArray(x.historico)?x.historico:[]).concat([{em:mobHoje(),texto,usuario:currentUser?.nome||currentUser?.usuario||null,...(extra||{})}]);}
+function locValor(v){const t=String(v||'').replace(/[R$\s]/g,'');if(!t)return null;const n=parseFloat(t.includes(',')?t.replace(/\./g,'').replace(',','.'):t);return isNaN(n)?null:n;}
+function locCampo(id,l,v,extra,full){return`<div class="form-group${full?' full':''}"><label>${l}</label><input id="${id}" value="${escHtml(v==null?'':String(v))}" ${extra||''}></div>`;}
+function locArq(id,l){return`<div class="form-group full"><label>${l}</label><input type="file" id="${id}" accept=".pdf,.jpg,.jpeg,.png"></div>`;}
+function locJanela(titulo,corpo,botao,acao){
+  insertModal('modal-loc',`<div class="modal" style="max-width:660px"><div class="modal-header"><span class="modal-title">${titulo}</span><button class="btn btn-sm" onclick="closeModal('modal-loc')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body"><div class="form-grid">${corpo}</div></div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-loc')">Cancelar</button><button class="btn btn-primary" id="loc-ok" onclick="${acao}"><i class="ti ti-check"></i> ${botao}</button></div></div>`);
+}
+async function locModal(id){
+  if(locErro){showToast(locErro,'error');return;}
+  try{await loadFornecedores();}catch(e){}
+  const x=id?locLista.find(a=>String(a.id)===String(id)):null;
+  const obraAtual=x?x.obra_id:globalObraFiltro;
+  const obrasOpts=obrasParaCadastro(obraAtual).filter(o=>!obrasPermitidasIds||obrasPermitidasIds.has(String(o.id))).map(o=>`<option value="${o.id}" ${String(obraAtual||'')===String(o.id)?'selected':''}>${escHtml([o.codigo,o.nome].filter(Boolean).join(' — '))}</option>`).join('');
+  const tipos=[...new Set(LOC_TIPOS.concat(locLista.map(a=>a.tipo)))];
+  locJanela(x?'Editar locação':'Nova locação',`
+    <div class="form-group"><label>Tipo de equipamento *</label><input id="lc-tipo" list="lc-tipos" value="${escHtml(x?x.tipo:'')}" placeholder="Escolha ou digite"><datalist id="lc-tipos">${tipos.map(t=>`<option value="${escHtml(t)}">`).join('')}</datalist></div>
+    ${locCampo('lc-desc','Descrição / modelo *',x?.descricao)}
+    <div class="form-group"><label>Empresa locadora *</label><input id="lc-forn" list="lc-forns" value="${escHtml(x?x.locadora_nome:'')}" placeholder="Busque em Fornecedores ou digite"><datalist id="lc-forns">${fornecedores.map(f=>`<option value="${escHtml(f.razao_social||f.nome_fantasia||'')}">`).join('')}</datalist></div>
+    <div class="form-group"><label>Obra *</label><select id="lc-obra"><option value="">Selecione…</option>${obrasOpts}</select></div>
+    ${locCampo('lc-serie','Número de série',x?.numero_serie)}${locCampo('lc-pat','Patrimônio da locadora',x?.patrimonio)}
+    ${locCampo('lc-qtd','Quantidade',x?x.quantidade:1,'type="number" min="1"')}${locCampo('lc-resp','Responsável na obra',x?.responsavel)}
+    ${locCampo('lc-ini','Data de início *',x?.data_inicio,'type="date"')}${locCampo('lc-fim','Data de fim *',x?.data_fim,'type="date"')}
+    ${locCampo('lc-pc','Nº do pedido de compra',x?.pedido_compra)}${locCampo('lc-valor','Valor mensal',x&&x.valor_mensal!=null?String(x.valor_mensal).replace('.',','):'','inputmode="decimal" placeholder="0,00"')}
+    ${x?'':LOC_ANEXOS.map(([k,l])=>locArq('lc-'+k,l)).join('')}
+    <div class="form-group full"><label>Observação</label><textarea id="lc-obs" rows="2">${escHtml(x?.observacao||'')}</textarea></div>`,
+    'Salvar locação',`locSalvar(${x?`'${x.id}'`:'null'})`);
+}
+async function locSalvar(id){
+  const g=i=>document.getElementById(i),v=i=>g(i).value.trim();
+  const p={tipo:v('lc-tipo'),descricao:v('lc-desc'),locadora_nome:v('lc-forn'),obra_id:v('lc-obra'),numero_serie:v('lc-serie')||null,patrimonio:v('lc-pat')||null,quantidade:Math.max(1,parseInt(v('lc-qtd'))||1),responsavel:v('lc-resp')||null,data_inicio:v('lc-ini'),data_fim:v('lc-fim'),pedido_compra:v('lc-pc')||null,valor_mensal:locValor(v('lc-valor')),observacao:v('lc-obs')||null};
+  if(!p.tipo||!p.descricao||!p.locadora_nome||!p.obra_id||!p.data_inicio||!p.data_fim){showToast('Preencha os campos com *','error');return;}
+  if(p.data_fim<p.data_inicio){showToast('A data de fim é anterior ao início','error');return;}
+  const forn=fornecedores.find(f=>_semAcento(f.razao_social||f.nome_fantasia||'')===_semAcento(p.locadora_nome));
+  p.fornecedor_id=forn?forn.id:null;
+  const btn=g('loc-ok');btn.disabled=true;
+  if(id){if(!await locGravar(id,p,'Locação atualizada')){btn.disabled=false;return;}closeModal('modal-loc');return;}
+  p.criado_por=currentUser?.nome||currentUser?.usuario||null;
+  p.historico=locHist({},'Locação iniciada'+(p.pedido_compra?' · PC '+p.pedido_compra:'')+' · até '+_isoParaBr(p.data_fim));
+  const{data,error}=await sb.from('locacoes').insert(p).select().single();
+  if(error){showToast('Erro: '+error.message,'error');btn.disabled=false;return;}
+  const anexos={};
+  for(const[k]of LOC_ANEXOS){const f=g('lc-'+k).files[0];if(f){const url=await locSubir(data.id,k,f);if(url)anexos[k]=url;}}
+  if(Object.keys(anexos).length){const r=await sb.from('locacoes').update(anexos).eq('id',data.id);if(r.error)showToast('Locação salva, mas o anexo falhou: '+r.error.message,'error');}
+  locSelId=data.id;locF={busca:'',tipo:'',forn:'',sit:'ativas',card:''};
+  closeModal('modal-loc');await locCarregar();renderLocacoes();showToast('Locação cadastrada!');
+}
+function locModalRenovar(id){
+  const x=locLista.find(a=>String(a.id)===String(id));if(!x)return;
+  locJanela('Renovar: '+escHtml(x.descricao),`<div class="form-group full" style="font-size:13px;color:var(--text-muted)">Fim atual: <b>${_isoParaBr(x.data_fim)}</b>${x.pedido_compra?' · PC '+escHtml(x.pedido_compra):''}</div>
+    ${locCampo('lr-fim','Nova data de fim *','','type="date"')}${locCampo('lr-pc','Novo pedido de compra',x.pedido_compra)}
+    ${locCampo('lr-valor','Valor mensal',x.valor_mensal!=null?String(x.valor_mensal).replace('.',','):'','inputmode="decimal"')}${locArq('lr-arq','Novo pedido de compra (arquivo)')}`,'Renovar',`locRenovar('${x.id}')`);
+}
+async function locRenovar(id){
+  const x=locLista.find(a=>String(a.id)===String(id));if(!x)return;
+  const g=i=>document.getElementById(i);
+  const fim=g('lr-fim').value;if(!fim||fim<=x.data_fim){showToast('A nova data precisa ser posterior ao fim atual','error');return;}
+  const pc=g('lr-pc').value.trim()||null,f=g('lr-arq').files[0];
+  g('loc-ok').disabled=true;
+  const dados={data_fim:fim,pedido_compra:pc,valor_mensal:locValor(g('lr-valor').value)};
+  if(f){const url=await locSubir(id,'anexo_pedido',f);if(!url){g('loc-ok').disabled=false;return;}dados.anexo_pedido=url;}
+  else if(pc!==x.pedido_compra)dados.anexo_pedido=null; // pedido novo sem arquivo: volta a pedir o anexo
+  dados.historico=locHist(x,'Renovado até '+_isoParaBr(fim)+(pc?' · PC '+pc:'')+' (antes: '+_isoParaBr(x.data_fim)+(x.pedido_compra?', PC '+x.pedido_compra:'')+')',('anexo_pedido' in dados&&x.anexo_pedido)?{anexo:x.anexo_pedido}:null);
+  if(await locGravar(id,dados,'Locação renovada'))closeModal('modal-loc');else g('loc-ok').disabled=false;
+}
+function locModalDevolver(id){
+  const x=locLista.find(a=>String(a.id)===String(id));if(!x)return;
+  locJanela('Devolver: '+escHtml(x.descricao),`${locCampo('ld-data','Data da devolução *',mobHoje(),'type="date"')}<div class="form-group"></div>${LOC_ANEXOS_DEV.map(([k,l])=>locArq('ld-'+k,l)).join('')}`,'Confirmar devolução',`locDevolver('${x.id}')`);
+}
+async function locDevolver(id){
+  const x=locLista.find(a=>String(a.id)===String(id));if(!x)return;
+  const g=i=>document.getElementById(i),data=g('ld-data').value;
+  if(!data||data<x.data_inicio){showToast('Informe uma data de devolução válida','error');return;}
+  g('loc-ok').disabled=true;
+  const dados={data_devolucao:data,historico:locHist(x,'Devolvido em '+_isoParaBr(data))};
+  for(const[k]of LOC_ANEXOS_DEV){const f=g('ld-'+k).files[0];if(f){const url=await locSubir(id,k,f);if(!url){g('loc-ok').disabled=false;return;}dados[k]=url;}}
+  locF.sit='todas';locF.card='';locSelId=id;
+  if(await locGravar(id,dados,'Devolução registrada'))closeModal('modal-loc');else g('loc-ok').disabled=false;
+}
+async function locDesfazerDevolucao(id){
+  const x=locLista.find(a=>String(a.id)===String(id));if(!x||!confirm('Voltar este equipamento para "em locação"?'))return;
+  await locGravar(id,{data_devolucao:null,historico:locHist(x,'Devolução desfeita')},'Devolução desfeita');
+}
+async function locExcluir(id){
+  if(currentUser?.perfil!=='admin'||!confirm('Excluir esta locação definitivamente? O histórico será perdido.'))return;
+  const{error}=await sb.from('locacoes').delete().eq('id',id);
+  if(error){showToast('Erro: '+error.message,'error');return;}
+  locSelId=null;await locCarregar();renderLocacoes();showToast('Locação excluída');
+}
+async function locExportarExcel(){
+  const l=locFiltrada();
+  if(!l.length){showToast('Nenhuma locação para exportar.','error');return;}
+  try{await garantirXLSXStyle();}catch(e){showToast('Não foi possível carregar o gerador de Excel. Verifique a conexão.','error');return;}
+  const X=window.XLSXStyle;
+  const h=['Obra','Tipo','Descrição','Qtd','Locadora','Nº série','Patrimônio','Pedido de compra','Início','Fim previsto','Devolvido em','Situação','Valor mensal','Responsável','Anexos pendentes','Observação'];
+  const rows=l.map(x=>[locObraNome(x.obra_id),x.tipo,x.descricao,x.quantidade||1,x.locadora_nome||'',x.numero_serie||'',x.patrimonio||'',x.pedido_compra||'',_isoParaBr(x.data_inicio),_isoParaBr(x.data_fim),_isoParaBr(x.data_devolucao),locSit(x).t,x.valor_mensal!=null?Number(x.valor_mensal):'',x.responsavel||'',(x.data_devolucao?LOC_ANEXOS.concat(LOC_ANEXOS_DEV):LOC_ANEXOS).filter(([k])=>!x[k]).map(a=>a[1]).join(', '),x.observacao||'']);
+  const ws=X.utils.aoa_to_sheet([h,...rows]);
+  ws['!cols']=[28,22,30,6,30,16,14,16,11,12,12,18,14,20,36,30].map(w=>({wch:w}));
+  ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:h.length-1}})};
+  h.forEach((_,c)=>{ws[X.utils.encode_cell({r:0,c})].s={font:{bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'123F73'}}};});
+  for(let r=1;r<=rows.length;r++){const a=ws[X.utils.encode_cell({r,c:12})];if(a&&a.t==='n')a.z='#,##0.00';}
+  const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Locações');
+  X.writeFile(wb,`Locacoes_GTEL_${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.xlsx`);
+  showToast('Excel exportado!');
+}
+
 // ─── BUSCA GLOBAL (Ctrl+K) ───────────────────────────────────────────────────
 let _bgItens=[],_bgSel=0,_bgCarga=null,_bgCarregando=false;
 const _bgSkip=/(^id$|_id$|url|created|updated|senha|salar|foto|anexo|token|hash|^obs)/i;
@@ -23892,6 +24100,7 @@ function _bgFontes(){
     {g:'Alojamentos',ic:'ti-bed',l:()=>(alojamentosTodos&&alojamentosTodos.length?alojamentosTodos:alojamentos),t:['nome','descricao'],ac:r=>{alojSelecionadoId=r.id;alojBusca='';alojFiltroAtivo=null;showPage('alojamentos');}},
     {g:'Veículos',ic:'ti-car',l:()=>veiculos,t:['placa','modelo','descricao'],ac:r=>{veiculoSelecionadoId=r.id;veiculoBusca='';veiculoFiltroAtivo=null;veiculoVerHistorico=false;showPage('veiculos');}},
     {g:'Ativo GTEL (notebook, equipamentos…)',ic:'ti-device-laptop',l:()=>ativosImob,t:['descricao','patrimonio','nome'],ac:r=>{ativoImobSelecionadoId=r.id;ativoImobBusca='';ativoImobFiltroAtivo=null;ativoImobAba='todos';showPage('ativos-imobilizados');}},
+    {g:'Locações',ic:'ti-forklift',l:()=>locLista,t:['descricao','tipo'],ac:r=>{showPage('locacoes').then(()=>{locSelId=r.id;locF.sit='todas';renderLocacoes();});}},
     {g:'Procedimentos',ic:'ti-list-check',l:()=>procedimentos,t:['titulo','nome'],ac:r=>{procSelecionadoId=r.id;showPage('procedimentos');}},
     {g:'Treinamentos',ic:'ti-school',l:()=>treinamentos,t:['nome','treinamento','tipo','descricao'],ac:r=>{treinamentosBusca=r.nome||r.treinamento||'';treinamentosFiltroTipo='';treinamentosFiltroStatus='';treinamentosFiltroObra='';showPage('treinamentos');}},
     {g:'Contratações',ic:'ti-user-plus',l:()=>[...(contratacoes||[]),...(contratacoesVagas||[]),...(contratacoesProspeccoes||[])],t:['nome','nome_completo','cargo','funcao','titulo'],ac:r=>showPage('contratacoes')},
@@ -23907,7 +24116,7 @@ function _bgFontes(){
 async function bgCarregarTudo(){
   if(_bgCarga)return _bgCarga;
   _bgCarregando=true;
-  const L=[loadAlojamentos,loadVeiculos,loadAtivosImobilizados,loadProcedimentos,loadTreinamentos,loadContratacoes,loadContratacoesVagas,loadContratacoesProspeccoes,loadMatriz,loadGRD,loadFolgas,loadConvencoes,loadPrestadores,loadFornecedores];
+  const L=[loadAlojamentos,loadVeiculos,loadAtivosImobilizados,loadProcedimentos,loadTreinamentos,loadContratacoes,loadContratacoesVagas,loadContratacoesProspeccoes,loadMatriz,loadGRD,loadFolgas,loadConvencoes,loadPrestadores,loadFornecedores,locCarregar];
   _bgCarga=Promise.allSettled(L.map(f=>{try{return Promise.resolve(f());}catch(e){return Promise.reject(e);}})).then(()=>{_bgCarregando=false;const i=document.getElementById('bg-input');if(i)bgBuscar(i.value);});
   return _bgCarga;
 }
