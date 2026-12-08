@@ -339,7 +339,7 @@ input:focus,select:focus{border-color:var(--primary)}
 <div class="login-screen" id="login-screen">
   <div class="login-card">
     <div class="login-logo"><span class="logo-gtel">GTEL</span> Obras</div>
-    <div class="login-sub">Gestão de Obras e Colaboradores <span style="opacity:.6;font-size:11px">· versão 25/11/2026-b</span></div>
+    <div class="login-sub">Gestão de Obras e Colaboradores <span style="opacity:.6;font-size:11px">· versão 08/12/2026-a</span></div>
     <div class="login-error" id="login-erro"></div>
     <div class="login-field">
       <label>Usuário</label>
@@ -356,7 +356,7 @@ input:focus,select:focus{border-color:var(--primary)}
 <aside class="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-logo"><span class="logo-gtel">GTEL</span> Obras</div>
-    <div class="sidebar-sub">Gestão de Obras e Colaboradores</div><div class="sidebar-sub" style="opacity:.55;font-size:10px;margin-top:2px">versão 25/11/2026-b</div>
+    <div class="sidebar-sub">Gestão de Obras e Colaboradores</div><div class="sidebar-sub" style="opacity:.55;font-size:10px;margin-top:2px">versão 08/12/2026-a</div>
   </div>
   <div style="padding:10px 12px 0"><button onclick="bgAbrir()" style="width:100%;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer"><i class="ti ti-search"></i><span style="flex:1;text-align:left;opacity:.85">Buscar…</span><span style="opacity:.6;font-size:11px">Ctrl+K</span></button></div>
   <div class="sidebar-obra-filter">
@@ -12167,7 +12167,7 @@ function alojPendCalcular(){
   });
 }
 function alojPendTotalAtraso(){
-  try{return alojPendCalcular().reduce((s,d)=>s+d.falt.slice(0,5).reduce((x,f)=>x+f.contas.length+(f.rel?1:0),0),0)+alojContasVencidasLista().length;}catch(e){return 0;}
+  try{return alojPendCalcular().reduce((s,d)=>s+d.falt.slice(0,5).reduce((x,f)=>x+f.contas.length+(f.rel?1:0),0),0)+alojContasVencidasLista().length+alojRelPendentes().length;}catch(e){return 0;}
 }
 function _alojSufixoPend(alojId,tipo,mes,ano){
   const c=alojamentosContas.find(x=>String(x.alojamento_id)===String(alojId)&&x.mes===mes&&x.ano===ano&&x.tipo===tipo);
@@ -12250,6 +12250,7 @@ function renderAlojPendencias(){
     </div>
     <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px"><strong style="color:var(--danger)">Vermelho</strong> = mês já fechado sem lançamento (atraso). <strong style="color:#8A5A00">Amarelo</strong> = mês atual, ainda no prazo. Clique no alojamento ou na conta para lançar. Contas isentas não aparecem.</div>
     ${alojPainelVencidas()}
+    ${(()=>{const l=alojRelPendentes().filter(a=>doObra({a})&&casaBusca({a,obraNome:a.obra?.nome||''}));return l.length?`<div style="margin-bottom:16px;background:var(--surface);border:2px solid #F3B26B;border-radius:10px;overflow:hidden"><div style="padding:12px 18px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px"><i class="ti ti-users"></i> Relatório de alojados pendente · ${l.length}</div><div style="padding:0 18px">${l.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:13px;font-weight:600">${escHtml(a.nome||a.endereco||'—')}</div><div style="font-size:11.5px;color:var(--text-muted)">${escHtml(a.obra?.nome||a.obra?.codigo||'Sem obra')} · entrou morador em ${_isoParaBr(a.relatorio_alojados_pendente_desde)}</div></div><button class="btn btn-sm" onclick="openModalMoradores('${a.id}')"><i class="ti ti-paperclip"></i> Anexar</button></div>`).join('')}</div></div>`:'';})()}
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
       ${painel('Contas não lançadas',contasRows,contasRows.map(linhaConta).join(''),'Tudo lançado neste mês.','1.4 1 520px')}
       ${painel('Relatório ADM 31 pendente',relRows,relRows.map(linhaRel).join(''),'Todos os relatórios enviados.','1 1 340px')}
@@ -15785,6 +15786,135 @@ function abrirDetalheCusto(alojId,mes,ano){
       </div>
     </div>`);
 }
+// ══ Casa assinada (Mobilização) → Alojamentos ══
+function mobCasaAssinada(c){return MOB_ETAPAS.findIndex(e=>e.k===c.etapa)>=MOB_ETAPAS.findIndex(e=>e.k==='contrato_assinado');}
+function mobAlojBotao(c){
+  if(c.alojamento_id)return`<div style="font-size:11.5px;font-weight:600;color:var(--success)"><i class="ti ti-check"></i> Já está em Alojamentos</div>`;
+  return mobCasaAssinada(c)?`<button class="btn btn-sm btn-primary" onclick="mobModalAloj('${c.id}')"><i class="ti ti-home-plus"></i> Enviar para Alojamentos</button>`:'';
+}
+async function mobModalAloj(casaId){
+  const c=mobCasas.find(x=>x.id===casaId);if(!c||c.alojamento_id)return;
+  if(!('alojamento_id' in c)){showToast('Para enviar a Alojamentos, rode o script alojamentos_relatorio.sql no Supabase','error');return;}
+  const mob=mobilizacoes.find(m=>m.id===c.mobilizacao_id);if(!mob)return;
+  await loadAlojamentos();
+  const usados=new Set(mobCasas.map(x=>String(x.alojamento_id||'')));
+  const existentes=alojamentos.filter(a=>String(a.obra_id)===String(mob.obra_id)&&!usados.has(String(a.id)));
+  const o=mobObra(mob);
+  const ender=[c.endereco,c.bairro,c.cidade].filter(Boolean).join(' · ');
+  const inp=(id,l,v,extra)=>`<div class="form-group"><label>${l}</label><input id="${id}" value="${escHtml(v||'')}" ${extra||''}></div>`;
+  insertModal('modal-mob-aloj',`<div class="modal" style="max-width:640px">
+    <div class="modal-header"><span class="modal-title"><i class="ti ti-home-plus"></i> Contrato assinado: enviar para Alojamentos</span><button class="btn btn-sm" onclick="closeModal('modal-mob-aloj')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body"><div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">Obra: <b>${escHtml(o.nome||o.codigo||'—')}</b></div>
+    <div class="form-grid">
+      ${inp('ma-nome','Nome *',c.nome)}${inp('ma-vagas','Vagas',c.vagas,'type="number" min="0"')}
+      <div class="form-group full"><label>Endereço</label><input id="ma-end" value="${escHtml(ender)}"></div>
+      ${inp('ma-imob','Imobiliária',c.imobiliaria)}${inp('ma-aluguel','Aluguel mensal','','inputmode="decimal" placeholder="0,00"')}
+      ${inp('ma-caucao','Caução','','inputmode="decimal" placeholder="0,00"')}${inp('ma-cond','Condomínio','','inputmode="decimal" placeholder="0,00"')}
+      ${inp('ma-inicio','Início do contrato *',(c.datas_etapas||{}).contrato_assinado||mobHoje(),'type="date"')}${inp('ma-termino','Término do contrato','','type="date"')}
+      <div class="form-group full"><label>Contrato (PDF)</label><input type="file" id="ma-contrato" accept="application/pdf"></div>
+      <div class="form-group full" style="background:var(--accent-light);border-radius:8px;padding:10px 12px">
+        <div style="font-size:12.5px;margin-bottom:6px"><b>As contas passam a ser cobradas a partir do mês de início.</b> Marque o que for isento:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px">${[['agua','Água'],['energia','Energia'],['gas','Gás'],['condominio','Condomínio']].map(([k,l])=>`<label style="display:flex;gap:6px;align-items:center;text-transform:none"><input type="checkbox" id="ma-isenta-${k}" style="width:auto"> ${l}</label>`).join('')}</div></div>
+      ${existentes.length?`<div class="form-group full"><label>Essa casa já está cadastrada em Alojamentos? Vincule em vez de criar</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="ma-existente" style="flex:1 1 220px"><option value="">Selecione…</option>${existentes.map(a=>`<option value="${a.id}">${escHtml(a.nome||a.endereco||'—')}</option>`).join('')}</select>
+        <button class="btn" onclick="mobVincularAloj('${c.id}')"><i class="ti ti-link"></i> Vincular</button></div></div>`:''}
+    </div></div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-mob-aloj')">Agora não</button><button class="btn btn-primary" id="ma-criar" onclick="mobCriarAloj('${c.id}')"><i class="ti ti-check"></i> Criar alojamento</button></div></div>`);
+}
+async function mobLigarCasa(c,alojId){
+  const{data,error}=await sb.from('mobilizacao_casas').update({alojamento_id:alojId}).eq('id',c.id).is('alojamento_id',null).select();
+  if(error||!data||!data.length){showToast(error?'Erro: '+error.message:'Esta casa já foi enviada por outro usuário. Atualize a tela.','error');return false;}
+  c.alojamento_id=alojId;return true;
+}
+async function mobVincularAloj(casaId){
+  const c=mobCasas.find(x=>x.id===casaId);if(!c)return;
+  const id=document.getElementById('ma-existente').value;
+  if(!id){showToast('Selecione o alojamento','error');return;}
+  if(!await mobLigarCasa(c,id))return;
+  closeModal('modal-mob-aloj');renderMobilizacao();showToast('Casa vinculada ao alojamento');
+}
+async function mobCriarAloj(casaId){
+  const c=mobCasas.find(x=>x.id===casaId);if(!c)return;
+  const mob=mobilizacoes.find(m=>m.id===c.mobilizacao_id);if(!mob)return;
+  const g=x=>document.getElementById(x);
+  const nome=g('ma-nome').value.trim();if(!nome){showToast('Informe o nome','error');return;}
+  if(!g('ma-inicio').value){showToast('Informe o início do contrato','error');return;}
+  const brl=v=>{const t=String(v||'').replace(/[R$\s]/g,'');if(!t)return null;const n=parseFloat(t.includes(',')?t.replace(/\./g,'').replace(',','.'):t);return isNaN(n)?null:n;};
+  const btn=g('ma-criar');btn.disabled=true;
+  const falha=msg=>{showToast(msg,'error');btn.disabled=false;};
+  let contratoUrl=null;
+  const file=g('ma-contrato').files[0];
+  if(file){
+    const path=`contratos/${Date.now()}_${sanitizeFilename(file.name)}`;
+    const{error}=await sb.storage.from('alojamentos').upload(path,file,{contentType:'application/pdf',upsert:true});
+    if(error)return falha('Erro no upload: '+error.message);
+    contratoUrl=sb.storage.from('alojamentos').getPublicUrl(path).data.publicUrl;
+  }
+  const{data,error}=await sb.from('alojamentos').insert({nome,tipo_alojamento:'residencia',tipo_contratacao:'direto',obra_id:mob.obra_id,
+    endereco:g('ma-end').value.trim()||null,vagas_total:parseInt(g('ma-vagas').value)||null,imobiliaria:g('ma-imob').value.trim()||null,
+    custo_mensal:brl(g('ma-aluguel').value),caucao:brl(g('ma-caucao').value),condominio:brl(g('ma-cond').value),
+    data_inicio:g('ma-inicio').value,data_termino:g('ma-termino').value||null,observacoes:c.observacao||null,contrato_url:contratoUrl,
+    isenta_agua:g('ma-isenta-agua').checked,isenta_energia:g('ma-isenta-energia').checked,isenta_gas:g('ma-isenta-gas').checked,isenta_condominio:g('ma-isenta-condominio').checked}).select().single();
+  if(error)return falha('Erro: '+error.message);
+  if(!await mobLigarCasa(c,data.id)){await sb.from('alojamentos').delete().eq('id',data.id);btn.disabled=false;return;}
+  await loadAlojamentos();closeModal('modal-mob-aloj');renderMobilizacao();showToast('Alojamento criado!');
+}
+// Locação cancelada com alojamento já criado: o usuário decide; nada é apagado sozinho.
+function mobModalAlojCancelado(c){
+  insertModal('modal-mob-aloj-canc',`<div class="modal" style="max-width:520px">
+    <div class="modal-header"><span class="modal-title"><i class="ti ti-alert-triangle"></i> E o alojamento já criado?</span></div>
+    <div class="modal-body" style="font-size:13.5px">A casa <b>${escHtml(c.nome)}</b> já está em Alojamentos. Se mantiver, as contas continuam sendo cobradas lá.</div>
+    <div class="modal-footer"><button class="btn btn-danger" style="margin-right:auto" onclick="mobResolverAlojCancelado('${c.id}',true)">Excluir alojamento</button><button class="btn btn-primary" onclick="mobResolverAlojCancelado('${c.id}',false)">Manter em Alojamentos</button></div></div>`);
+}
+async function mobResolverAlojCancelado(casaId,excluir){
+  const c=mobCasas.find(x=>x.id===casaId);if(!c)return;
+  const alojId=c.alojamento_id;
+  if(excluir){
+    const usos=await Promise.all(['funcionarios','prestadores','alojamentos_contas','alojamentos_relatorios'].map(t=>sb.from(t).select('id').eq('alojamento_id',alojId).limit(1)));
+    if(usos.some(r=>r.error||(r.data||[]).length)){showToast('Não excluído: há morador, conta ou relatório lançado. Use "Manter" e trate em Alojamentos.','error');return;}
+  }
+  const{error}=await sb.from('mobilizacao_casas').update({alojamento_id:null}).eq('id',casaId);
+  if(error){showToast('Erro: '+error.message,'error');return;}
+  c.alojamento_id=null;
+  if(excluir){const r=await sb.from('alojamentos').delete().eq('id',alojId);if(r.error){showToast('Erro ao excluir: '+r.error.message,'error');return;}}
+  await loadAlojamentos();closeModal('modal-mob-aloj-canc');mobRefiltrar();showToast(excluir?'Alojamento excluído':'Alojamento mantido');
+}
+
+// ══ Relatório de alojados (anexo pedido quando entra morador) ══
+function alojRelPendentes(){
+  return(globalObraFiltro?alojamentos.filter(a=>a.obra_id===globalObraFiltro):alojamentos).filter(a=>a.relatorio_alojados_pendente_desde);
+}
+function alojEntrouAgora(a,p){return!!(a&&a.relatorio_alojados_pendente_desde&&p.alojamento_desde&&p.alojamento_desde>=a.relatorio_alojados_pendente_desde);}
+function alojRelBlocoHtml(a){
+  if(!a)return'';
+  const topo='<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px"><div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px">Relatório de alojados</div>';
+  if(!('relatorios_alojados' in a))return topo+'<div style="font-size:12.5px;color:var(--text-muted)">Rode o script alojamentos_relatorio.sql no Supabase para liberar este anexo.</div></div>';
+  const pend=a.relatorio_alojados_pendente_desde;
+  const lista=(Array.isArray(a.relatorios_alojados)?a.relatorios_alojados:[]).slice().reverse();
+  return topo+`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:var(--radius);background:${pend?'var(--accent-light)':'var(--bg)'};margin-bottom:8px">
+      <span style="font-size:12.5px">${pend?'<b>Pendente:</b> entrou morador em '+_isoParaBr(pend)+' e falta anexar o relatório.':'Anexe o PDF do relatório de alojados.'}</span>
+      <label class="btn btn-primary btn-sm" style="cursor:pointer;margin:0"><i class="ti ti-paperclip"></i> Anexar PDF<input type="file" accept="application/pdf" style="display:none" onchange="alojAnexarRelatorio('${a.id}',this)"></label></div>
+    ${lista.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;margin-bottom:6px">
+      <div style="font-size:12.5px"><b>Relatório de ${_isoParaBr(r.data)}</b><div style="font-size:11px;color:var(--text-muted)">Anexado por ${escHtml(r.usuario||'—')}</div></div>
+      <a class="btn btn-sm" href="${escHtml(r.url)}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf"></i> Abrir PDF</a></div>`).join('')}</div>`;
+}
+async function alojAnexarRelatorio(alojId,input){
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!/\.pdf$/i.test(file.name)){showToast('Anexe um arquivo PDF','error');input.value='';return;}
+  const path=`relatorios_alojados/${alojId}/${Date.now()}_${sanitizeFilename(file.name)}`;
+  const up=await sb.storage.from('alojamentos').upload(path,file,{contentType:'application/pdf',upsert:true});
+  if(up.error){showToast('Erro no upload: '+up.error.message,'error');return;}
+  const atual=await sb.from('alojamentos').select('relatorios_alojados').eq('id',alojId).single();
+  if(atual.error){showToast('Erro: '+atual.error.message,'error');return;}
+  const lista=(Array.isArray(atual.data.relatorios_alojados)?atual.data.relatorios_alojados:[]).concat([{data:mobHoje(),url:sb.storage.from('alojamentos').getPublicUrl(path).data.publicUrl,usuario:currentUser?.nome||currentUser?.usuario||null}]);
+  const{error}=await sb.from('alojamentos').update({relatorios_alojados:lista,relatorio_alojados_pendente_desde:null}).eq('id',alojId);
+  if(error){showToast('Erro: '+error.message,'error');return;}
+  showToast('Relatório anexado!');
+  await loadAlojamentos();
+  if(document.getElementById('modal-moradores'))openModalMoradores(alojId);
+  renderAlojamentos();
+}
+
 function openModalMoradores(alojId){
   const a=alojamentos.find(x=>String(x.id)===String(alojId));
   const moradoresFunc=funcionarios.filter(f=>String(f.alojamento_id)===String(alojId)&&f.situacao!=='inativo').map(f=>({...f,_tipo:'funcionario'}));
@@ -15826,7 +15956,7 @@ function openModalMoradores(alojId){
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px">
               <div class="name-cell">
                 <div class="avatar">${initials(f.nome_completo)}</div>
-                <div>${f._tipo==='funcionario'?nomeFichaHtml(f.id,f.nome_completo,'font-size:13px'):`<span style="font-size:13px;font-weight:500">${f.nome_completo}</span>`}
+                <div>${alojEntrouAgora(a,f)?`<span class="badge" style="background:var(--accent-light);color:#8A4300;font-size:10px;float:right;margin-left:8px">Entrou em ${_isoParaBr(f.alojamento_desde)}</span>`:''}${f._tipo==='funcionario'?nomeFichaHtml(f.id,f.nome_completo,'font-size:13px'):`<span style="font-size:13px;font-weight:500">${f.nome_completo}</span>`}
                   <div style="font-size:11px;color:var(--text-muted)">${f._tipo==='funcionario'?`${f.matricula} · ${f.funcao?.nome||'—'}`:`${f.funcao||'—'} · ${f.razao_social||'—'}`}
                     <span class="badge" style="background:${f._tipo==='funcionario'?'var(--info-light)':'var(--warning-light)'};color:${f._tipo==='funcionario'?'var(--info)':'var(--warning)'};font-size:9px;margin-left:4px;padding:1px 6px">${f._tipo==='funcionario'?'FUNCIONÁRIO':'PRESTADOR'}</span>
                   </div></div>
@@ -15835,6 +15965,7 @@ function openModalMoradores(alojId){
             </div>`).join('')
           :`<div style="text-align:center;padding:20px;color:var(--text-muted)">Nenhum morador cadastrado</div>`}
         </div>
+        ${alojRelBlocoHtml(a)}
       </div>
       <div class="modal-footer"><button class="btn" onclick="closeModal('modal-moradores')">Fechar</button></div>
     </div>`);
@@ -21475,6 +21606,7 @@ function mobHtmlCasas(mob){
         ${comp.length?`<div style="display:flex;align-items:center;gap:8px;font-size:11.5px"><div style="flex:1">${mobBarra(ok/comp.length,'var(--primary)')}</div><span>Compras ${ok}/${comp.length}</span></div>`:'<div style="font-size:11.5px;color:var(--text-muted)">Sem lista de compras</div>'}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px"><span style="color:var(--text-muted)">${c.data_prazo?'Pronta até '+formatDate(c.data_prazo):'<b style="color:var(--warning)">sem prazo</b>'}${c.responsavel?' · '+escHtml(c.responsavel):''}</span>
           ${k.fim?mobChip('Concluída','var(--success-light)','var(--success)'):(k.atras?mobChip('Atrasada','var(--danger-light)','var(--danger)'):'')}</div>
+        ${mobAlojBotao(c)}
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           <button class="btn btn-sm" onclick="mobModalCasa('${c.id}')"><i class="ti ti-edit"></i> Editar</button>
           ${ant?`<button class="btn btn-sm" onclick="mobRecuarCasa('${c.id}')" title="Voltar para ${ant.l}">← ${ant.l}</button>`:''}
@@ -21795,6 +21927,7 @@ async function mobSalvarCasa(id){
   const datas={};document.querySelectorAll('.mc-dt').forEach(i=>{if(i.value)datas[i.dataset.etapa]=i.value;});
   const etapa=g('mc-etapa').value;
   const antes=id?mobCasas.find(x=>x.id===id):null;
+  const etapaAntes=antes?antes.etapa:null;
   if(!datas[etapa]&&(!antes||antes.etapa!==etapa))datas[etapa]=mobHoje();
   const compras=[...document.querySelectorAll('#mc-compras .mob-compra')].map(r=>{
     const v=r.querySelector('.mob-compra-sel').value;
@@ -21815,6 +21948,8 @@ async function mobSalvarCasa(id){
     mobCasas.push(data);
   }
   closeModal('modal-mob-casa');renderMobilizacao();showToast('Casa salva');
+  const salva=id?antes:mobCasas[mobCasas.length-1];
+  if(salva&&'alojamento_id' in salva&&!salva.alojamento_id&&mobCasaAssinada(salva)&&(etapaAntes===null||!mobCasaAssinada({etapa:etapaAntes})))mobModalAloj(salva.id);
 }
 async function mobAvancarCasa(id){
   const c=mobCasas.find(x=>x.id===id);if(!c)return;
@@ -21823,6 +21958,7 @@ async function mobAvancarCasa(id){
   const{error}=await sb.from('mobilizacao_casas').update({etapa:prox.k,datas_etapas:datas}).eq('id',id);
   if(error){showToast('Erro: '+error.message,'error');return;}
   c.etapa=prox.k;c.datas_etapas=datas;mobRefiltrar();showToast(c.nome+' → '+prox.l);
+  if(prox.k==='contrato_assinado'&&'alojamento_id' in c&&!c.alojamento_id)mobModalAloj(c.id);
 }
 async function mobRecuarCasa(id){
   const c=mobCasas.find(x=>x.id===id);if(!c)return;
@@ -21843,9 +21979,10 @@ async function mobCancelarCasa(id){
   const{error}=await sb.from('mobilizacao_casas').update({etapa:'prospeccao',datas_etapas:datas,historico:hist}).eq('id',id);
   if(error){showToast('Erro: '+(/historico/i.test(error.message)?'rode de novo o script mobilizacao_obra.sql no Supabase':error.message),'error');return;}
   c.etapa='prospeccao';c.datas_etapas=datas;c.historico=hist;mobRefiltrar();showToast(c.nome+' voltou para Prospecção');
+  if(c.alojamento_id)mobModalAlojCancelado(c);
 }
 async function mobExcluirCasa(id){
-  if(!confirm('Excluir esta casa da mobilização?'))return;
+  if(!confirm('Excluir esta casa da mobilização?'+(mobCasas.find(x=>x.id===id)?.alojamento_id?'\n\nO alojamento já criado continua em Alojamentos.':'')))return;
   const{error}=await sb.from('mobilizacao_casas').delete().eq('id',id);
   if(error){showToast('Erro: '+error.message,'error');return;}
   mobCasas=mobCasas.filter(x=>x.id!==id);closeModal('modal-mob-casa');renderMobilizacao();showToast('Casa excluída');
