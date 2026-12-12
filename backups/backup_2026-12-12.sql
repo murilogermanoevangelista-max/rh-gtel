@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Agjmm5hRalm4copPcH31PJUEsFfZQPW8cX8eTvF6cDit34zlRVOvlRjcQwxoo8j
+\restrict jFggg6PZxJ50BtBiInbI64bEnGaOv3kSpR4fbbneqPu9zld03iyPyrMMg4TfsEh
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12 (Ubuntu 17.12-1.pgdg26.04+1)
@@ -7947,13 +7947,6 @@ c122e954-256c-4f10-9001-a0bdf277bf1a	bd2f371d-02c0-4a68-b214-557f5d3551e3	ida	ae
 e1f18c7a-f731-4bbb-9fa0-8b6b4f8656de	bd2f371d-02c0-4a68-b214-557f5d3551e3	ida	aereo	2	Salvador	2026-12-11	\N	\N	2026-12-08 16:47:07.921427+00	\N	\N
 5df8b887-680b-48ca-9f2a-dfd75acd1f1e	bd2f371d-02c0-4a68-b214-557f5d3551e3	volta	terrestre	3	Salvador	2026-12-21	11:15:00	\N	2026-12-08 16:47:07.921427+00	\N	\N
 614c1bb7-2b99-402a-a914-1861fd1e0bf4	bd2f371d-02c0-4a68-b214-557f5d3551e3	volta	terrestre	4	Campinas / Viracopos	2026-12-21	13:40:00	\N	2026-12-08 16:47:07.921427+00	\N	\N
-4df2c6c3-7218-4de3-aba7-075950d2b9f2	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	aereo	1	Campinas / Viracopos	2026-12-23	23:05:00	23:50:00	2026-12-08 10:15:25.147365+00	1	\N
-b69a904c-5e5e-4f6e-8ba3-6ad49c2cf9d0	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	aereo	2	Fortaleza	2026-12-23	\N	\N	2026-12-08 10:15:25.147365+00	1	\N
-e835d8d4-a15c-480e-af0c-dff65a4a9ae5	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	terrestre	3	Fortaleza, CE - Terminal João Thomé	2026-12-24	07:30:00	\N	2026-12-08 10:15:25.147365+00	2	\N
-07adf8bd-843d-40cc-ab5e-5d16c1eaa704	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	terrestre	4	Campo Maior, PI	2026-12-24	16:30:00	\N	2026-12-08 10:15:25.147365+00	2	\N
-37691bdd-ae79-4cd4-a906-be4c61f8365c	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	terrestre	5	Campo Maior, PI	2027-01-07	10:24:00	\N	2026-12-08 10:15:25.147365+00	3	\N
-fff5c43d-7fa6-4331-9b04-acd8b4f3b127	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	terrestre	6	Fortaleza, CE - Terminal João Thomé	2027-01-07	21:30:00	\N	2026-12-08 10:15:25.147365+00	3	\N
-4f761ca6-94b1-42a8-858a-dcc2c8c43809	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	7	Fortaleza	2027-01-08	02:20:00	06:05:00	2026-12-08 10:15:25.147365+00	4	\N
 ca8379e0-16d9-4b5b-9efc-02d0f9ee2df0	435bde26-eca6-4496-991b-b2eabb86353a	ida	aereo	1	Campinas, Brasil (VCP)	2026-12-23	14:25:00	17:30:00	2026-11-24 17:50:01.226385+00	1	\N
 4bb4b13e-d237-404f-b239-8f59456702f5	435bde26-eca6-4496-991b-b2eabb86353a	ida	aereo	2	Recife, PE, Brasil, Guararapes	2026-12-23	\N	\N	2026-11-24 17:50:01.226385+00	1	\N
 1757cf3d-1514-4a1e-b356-b5f0d8cf9aaf	435bde26-eca6-4496-991b-b2eabb86353a	ida	terrestre	3	Rodoviária de Recife - [PE]	2026-12-23	20:15:00	\N	2026-11-24 17:50:01.226385+00	2	\N
@@ -7976,7 +7969,6 @@ febda0c0-27d2-429a-ac1e-3b296cfdb23a	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	
 e2eccfac-bcca-4ec0-b898-82a186dcdd8a	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	terrestre	10	Recife, PE - Rodoviária (TIP)	2026-12-28	05:30:00	\N	2026-11-24 20:00:43.799202+00	5	\N
 303f09e6-42ae-487b-b7b5-e8ba8609f34b	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	terrestre	11	Aeroporto Guarulhos - Cumbica (GRU)	2026-12-28	14:30:00	\N	2026-11-24 20:00:43.799202+00	6	\N
 67755593-03d9-42a9-85a5-fd103e22cb6f	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	terrestre	12	Campinas, SP - Terminal Ramos de Azevedo	2026-12-28	16:30:00	\N	2026-11-24 20:00:43.799202+00	6	\N
-a32b8fdf-968f-4f98-97ad-212bc113caf8	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	8	Guarulhos	2027-01-08	\N	\N	2026-12-08 10:15:25.147365+00	4	\N
 2bfa87f1-2fe0-4e19-a546-5b09e43be9d4	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	terrestre	13	Campinas, SP - Terminal Ramos de Azevedo	2026-12-28	18:20:00	\N	2026-11-24 20:00:43.799202+00	7	\N
 403a2824-dcd5-4fbc-8733-8daec5282679	abca75c6-8fd0-412b-9e06-2f24a8facfaf	volta	terrestre	14	Salto, SP	2026-12-28	19:20:00	\N	2026-11-24 20:00:43.799202+00	7	\N
 782985c4-4d0c-417c-9a0d-97ff1b428a1a	62c4f2a0-4b1a-4c55-aca7-573689a7df4d	ida	terrestre	1	Salto, SP	2026-12-04	08:55:00	\N	2026-11-25 11:32:59.880485+00	1	\N
@@ -8107,10 +8099,6 @@ ec42b942-23a0-4915-88b0-97c55509b207	ea727765-98f1-4fbe-b544-05b58724f66b	ida	te
 1f229afd-3f71-4434-a6af-aa498bf99c54	c2911ddf-431c-4637-adc9-221474afa451	ida	terrestre	4	Salvador, BA - Rodoviária	2026-12-13	13:00:00	\N	2026-12-11 17:46:43.610857+00	2	\N
 e5d85149-8c5e-4023-8bab-084f205120b8	c2911ddf-431c-4637-adc9-221474afa451	ida	terrestre	5	Salvador, BA - Rodoviária	2026-12-13	16:20:00	\N	2026-12-11 17:46:43.610857+00	3	\N
 7f8281f7-3cbe-478e-a2e9-30f8c5c2befa	c2911ddf-431c-4637-adc9-221474afa451	ida	terrestre	6	Catu, BA	2026-12-13	17:30:00	\N	2026-12-11 17:46:43.610857+00	3	\N
-6d1a633a-9096-4cb1-9753-08c03a6a19d1	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	9	Campinas, SP - Terminal Ramos de Azevedo	2027-01-08	13:20:00	14:20:00	2026-12-08 10:15:25.147365+00	5	\N
-68f5eef3-55f2-4585-8934-c92dfd602119	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	10	Salto, SP	2027-01-08	\N	\N	2026-12-08 10:15:25.147365+00	5	\N
-3c9e0144-50ec-4cca-a242-058f7128aac9	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	11	Aeroporto Guarulhos - Cumbica (GRU)	2027-01-08	08:30:00	11:00:00	2026-12-08 10:15:25.147365+00	6	\N
-2a3a8e38-762b-43dd-8d64-9c1e66cc7760	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	12	Campinas, SP - Terminal Ramos de Azevedo	2027-01-08	\N	\N	2026-12-08 10:15:25.147365+00	6	\N
 c5aba775-4efd-4c14-9ccb-28462b19f39e	557e3969-65af-4ff2-9b65-dbe81e8ea59e	ida	aereo	1	Campinas / Viracopos	2026-12-11	12:10:00	17:35:00	2026-12-08 16:33:48.907938+00	1	\N
 4d751f44-3850-421b-bc1d-c2e9eedf63df	557e3969-65af-4ff2-9b65-dbe81e8ea59e	ida	aereo	2	Teresina	2026-12-11	\N	\N	2026-12-08 16:33:48.907938+00	1	\N
 8a7f7c42-ffbe-4e2e-8f5b-36ece705aa09	557e3969-65af-4ff2-9b65-dbe81e8ea59e	volta	terrestre	3	Campo Maior, PI	2026-12-20	19:59:00	\N	2026-12-08 16:33:48.907938+00	2	\N
@@ -8163,6 +8151,18 @@ e805b2f3-39ed-4743-a729-f3803460a7f1	dcef0d2e-9f3a-475a-af65-1b20fa0191f3	volta	
 1401282b-a7e2-4f04-aea4-2cdab764d3d2	dcef0d2e-9f3a-475a-af65-1b20fa0191f3	volta	terrestre	11	Campinas, SP - Terminal Ramos de Azevedo	2027-01-08	13:20:00	\N	2026-12-08 12:15:12.90802+00	6	\N
 ee3aef3e-b92f-4bcd-a5e2-58ea99a512ba	dcef0d2e-9f3a-475a-af65-1b20fa0191f3	volta	terrestre	12	Salto, SP	2027-01-08	14:20:00	\N	2026-12-08 12:15:12.90802+00	6	\N
 a0f5d60d-2882-46ba-8989-7bab5d56f23d	6eddadec-0d58-4329-92b5-f00e9e755796	volta	terrestre	8	Salto, SP	2026-12-21	15:30:00	\N	2026-12-08 16:35:47.969293+00	4	\N
+8dd7d37d-2f76-4201-82d6-6293cffbf08f	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	aereo	1	Campinas / Viracopos	2026-12-23	23:05:00	23:50:00	2026-12-12 13:53:32.068722+00	1	\N
+03d53611-b07f-4169-9a11-2dc26314972a	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	aereo	2	Fortaleza	2026-12-23	\N	\N	2026-12-12 13:53:32.068722+00	1	\N
+cb6b3172-048d-4e14-a753-a1709e3138fc	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	terrestre	3	Fortaleza, CE - Terminal João Thomé	2026-12-24	07:30:00	\N	2026-12-12 13:53:32.068722+00	2	\N
+95a34ab2-f09b-43b8-9494-fb3bd7c38082	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	ida	terrestre	4	Campo Maior, PI	2026-12-24	16:30:00	\N	2026-12-12 13:53:32.068722+00	2	\N
+e97b9b9d-c0ef-4527-b540-01da53ed63b7	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	5	Teresina	2027-01-07	23:40:00	23:59:00	2026-12-12 13:53:32.068722+00	3	\N
+cd5d581d-e9c8-4ec7-a3df-686c7eb64b48	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	6	Fortaleza	2027-01-07	\N	\N	2026-12-12 13:53:32.068722+00	3	\N
+5b25d6df-ab0d-4335-ac78-badb1befd378	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	7	Fortaleza	2027-01-08	02:20:00	06:05:00	2026-12-12 13:53:32.068722+00	4	\N
+d342eb24-684e-48dc-ac84-90ef753e2325	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	8	Guarulhos	2027-01-08	\N	\N	2026-12-12 13:53:32.068722+00	4	\N
+9a438dd9-fea3-4dc8-bbee-8ac9c844c74e	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	9	Campinas, SP - Terminal Ramos de Azevedo	2027-01-08	13:20:00	14:20:00	2026-12-12 13:53:32.068722+00	5	\N
+f122441d-658f-415f-8306-b02346b1f144	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	10	Salto, SP	2027-01-08	\N	\N	2026-12-12 13:53:32.068722+00	5	\N
+3e318b63-6bb6-44af-a058-1d17663e5470	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	11	Aeroporto Guarulhos - Cumbica (GRU)	2027-01-08	08:30:00	11:00:00	2026-12-12 13:53:32.068722+00	6	\N
+c2ef3d45-20e4-4fbb-bcd8-394d0e23ffce	2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	volta	aereo	12	Campinas, SP - Terminal Ramos de Azevedo	2027-01-08	\N	\N	2026-12-12 13:53:32.068722+00	6	\N
 \.
 
 
@@ -8214,7 +8214,6 @@ e932a937-3a52-4f5f-a576-ceb75f615766	1c381a51-3474-4950-92ef-01fda963af9c	2	c56e
 ea727765-98f1-4fbe-b544-05b58724f66b	bcf3d2e9-636a-4823-91e5-1f37b33df88a	1	4bd94a2e-8eef-4500-8251-410353ee07d3	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Diogo Henrique da SIlva	76208	1419636383	083.139.214-20	203.28033.21-3	DELMIRO GOUVEIA AL	Salto-SP	\N	2026-12-03	t	t	t	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-03 15:14:56.5003+00	2026-12-03 15:14:56.206+00	folga
 6eddadec-0d58-4329-92b5-f00e9e755796	9cec4302-20d0-40cd-bcac-606c4b80dc6c	1	9b736b80-b574-424e-abed-5ec4447b35dd	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	WESLEY FERNANDO DOS SANTOS	076120	2214898271	020.294.523-51	134.59839.27-8	NOSSA SENHORA DE NAZARE PI	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 14:01:46.764661+00	2026-12-08 16:35:46.869+00	folga
 bd2f371d-02c0-4a68-b214-557f5d3551e3	17bb8516-4945-4aab-809b-e90922d2aed1	1	291f99b9-7028-4dc7-a8a1-732c6b66337e	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Danilo Ferreira Campos	76108	1294147005	008.553.695-40	203.85625.25-6	MATA DE SAO JOAO BA	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 11:27:34.696528+00	2026-12-08 16:47:06.141+00	folga
-2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	a90d0b8b-33e5-4d67-80fd-2d64de95f86f	2	938c088b-e817-4c43-acd6-2571d19bee32	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	LAMEQUE RODRIGUES SILVA SOARES	075835	05714548361	057.145.483-61	206.22797.89-6	BOQUEIRAO DO PIAUI PI	Salto-SP	\N	2026-12-07	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-07 10:42:57.205898+00	2026-12-08 10:15:24.889+00	folga
 08fae291-32e3-4df4-8bdc-61e8d747d5ec	3ac3650a-7ebf-4350-9ffe-982bf80d0fdc	1	bc0861b8-d83f-4767-b104-de2ea6808c3d	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Aflio Rai Paulo da Silva	76103	9598282	127.788.074-38	267.74465.59-3	CABROBRO PE	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 10:33:53.720808+00	2026-12-08 10:33:53.56+00	folga
 b7525c6b-7ede-4b52-b273-7820e3dab25d	86c5f1c1-d35e-41ea-96b9-0af08bb3e125	1	45f7daa6-041c-4883-a010-3fa35b0456b2	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Gilvan de Sousa Silva	75997	4874997	379.794.738-09	134.72822.81-2	BOQUEIRAO DO PIAUI - PI	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 11:50:34.944209+00	2026-12-08 11:50:34.865+00	folga
 cc179640-27c3-4cae-8711-21b419a4d997	3d028296-6585-4091-ada4-8eb4a71b4a75	2	e17ada04-7fd7-4ae1-891b-ae6ae0145abe	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	WARLEM ALVES	075829	12881065724	128.810.657-24	165.32345.35-1	GUARULHOS SP	Salto-SP	\N	2026-12-11	f	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-11 12:26:02.391879+00	2026-12-11 12:26:02.317+00	folga
@@ -8223,6 +8222,7 @@ dcef0d2e-9f3a-475a-af65-1b20fa0191f3	b1a802e5-49ec-48ff-997e-ed36eea45314	2	e13f
 019356a9-bb11-4cb3-8feb-20cae162a488	718744ec-c084-4ca3-9dd4-4748d743b8a8	1	ee96f8d3-5fe4-4563-8a63-ffb497bdb175	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Danilo Santos da Silva	76110	1175055522	067.557.215-06	160.77212.34-3	SANTO AMARO BA	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 12:30:57.651354+00	2026-12-08 12:30:57.674+00	folga
 bac4bdb7-6ca2-4774-9d49-ac80eeb82b32	5f1fb4f2-518d-4b1b-afeb-53646d58e620	1	15f93542-d9c2-4aaa-b82e-9089b53611e4	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Luiz Carlos do Nascimento	76104	366401877	428.832.373-87	124.65824.96-3	FLORIANO PI	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 13:20:01.568159+00	2026-12-08 13:20:01.868+00	folga
 c333d1c3-a9d3-4bfe-a831-a19c65b11bc2	5195bc69-49e3-46c9-9504-06254457a860	1	1faf6cf5-dc9e-4113-b6f6-fb04deff9bf1	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	Marivaldo Batista Pereira	76109	0298464209	471.789.905-97	123.27805.94-7	CANDEIAS BA	Salto-SP	\N	2026-12-08	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-08 13:45:29.304031+00	2026-12-08 13:45:29.416+00	folga
+2d322e1a-550f-46da-ad2d-6cbfc4cb6f4b	a90d0b8b-33e5-4d67-80fd-2d64de95f86f	2	938c088b-e817-4c43-acd6-2571d19bee32	0d899f11-785d-4edd-a951-bac82fae074f	1	\N	v2	rascunho	LAMEQUE RODRIGUES SILVA SOARES	075835	05714548361	057.145.483-61	206.22797.89-6	BOQUEIRAO DO PIAUI PI	Salto-SP	\N	2026-12-07	t	t	f	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N	\N	\N	Jeziel Assis	2026-12-07 10:42:57.205898+00	2026-12-12 13:53:31.257+00	folga
 \.
 
 
@@ -28645,13 +28645,9 @@ COPY public.salarios_versoes (id, obra_id, nome, vigencia_inicio, vigencia_fim, 
 --
 
 COPY public.sessoes (token, usuario_id, criada_em, expira_em) FROM stdin;
-56705e630926d51d2c55a34b6bf72e21e4c1d8dc75b8523c54fa3d6b8e3f6685	a5b09699-30d2-467a-989c-1bc715b7b554	2026-12-10 19:05:10.307412+00	2026-12-12 07:43:26.544287+00
-f2862bed2fcb92cd7fa2c4b9d176eb248b3b0343c2ba0e75b53949966fd6af40	6d74761c-428c-4fd8-9c59-a2b082dbbe5e	2026-12-11 16:21:43.315203+00	2026-12-12 07:51:05.251711+00
-c1e2f0593a58f4198945e622a5918aac86920d8c5d5986948597989adfc08eeb	13625074-77a3-4ded-8309-902a25409260	2026-12-11 16:16:42.512407+00	2026-12-12 07:56:34.85415+00
-635f92d7a063afd6408608e59b88b7e246c28b4fadadabf8aa093740a911b4f8	6cce2bfc-8eaf-4dc8-9e97-0af5b0fb0978	2026-12-11 18:47:53.154696+00	2026-12-12 06:57:49.912047+00
-e26beb71457bd5a20add5b4e91435e9343dc6ebe852b0a8a5b703619a458cdea	358463bf-2f4d-4bfa-b25d-2f077770501a	2026-12-11 13:13:10.069027+00	2026-12-12 01:27:12.525007+00
-13d8df4fdf82a36a32d95d25fe69817d11e7b0c3c7659b55e3fa4fb02245797b	13625074-77a3-4ded-8309-902a25409260	2026-12-11 10:25:43.136868+00	2026-12-12 01:56:54.897634+00
-deaf7411674f4b04761598c8b30e18e62e6417eb571702c0045a98f7d67d099f	6cce2bfc-8eaf-4dc8-9e97-0af5b0fb0978	2026-12-11 10:30:20.812393+00	2026-12-12 02:15:14.851305+00
+6d8067c8eb0759061702bd2cf9adc8df55ecc20a2a3ee64613701e98dc7f1f1d	6d74761c-428c-4fd8-9c59-a2b082dbbe5e	2026-12-12 19:42:17.184723+00	2026-12-13 09:07:04.247001+00
+e911835ec208046e7fa932d104aaef16b7f1b0d22f5dec0b6dea1655be510050	13625074-77a3-4ded-8309-902a25409260	2026-12-12 11:24:21.488134+00	2026-12-13 06:52:54.157702+00
+46b40efba74ade978375f590f3291c5e01514507887fec6c2c581f067744bd93	6d74761c-428c-4fd8-9c59-a2b082dbbe5e	2026-12-12 09:55:28.815669+00	2026-12-13 03:00:10.728573+00
 \.
 
 
@@ -28946,15 +28942,15 @@ COPY public.usuarios_acesso (id, nome, usuario, senha, perfil, obras_ids, ativo,
 3e986fa4-e0bf-4870-b2e4-3070d562484e	Levy Amorim	Levy Amorim	\N	usuario	{}	t	2026-06-25 12:00:13.992275+00	["fecd46b3-7f55-4fa2-b0f6-02e351793a4f"]	2026-12-08 18:00:50.018267+00	$2a$10$ei.oUWP0bTW.he9qHhTC6uPLCjA6BGa1XWl.51CLm4pr5PGF675lW	f
 a5b09699-30d2-467a-989c-1bc715b7b554	Murilo Evangelista	Murilo Evangelista	\N	admin	{}	t	2026-06-04 11:06:11.296776+00	[]	2026-12-10 19:05:10.307412+00	$2a$10$iRzqZYRubysYoz6pd0ywf.QqhYNP77R.l7qhSMaLtUxBEYTFfwxny	f
 cc22e42c-73a2-43fa-b5dd-afdb482c6166	Andre Branco	Andre Branco	\N	usuario	{0d899f11-785d-4edd-a951-bac82fae074f}	t	2026-06-04 11:24:11.595269+00	["0d899f11-785d-4edd-a951-bac82fae074f"]	2026-11-30 10:33:34.969358+00	$2a$10$gnXcp43JHQ4gLZ3usobRTu6ltCEpN7u1TyuoohTL0.HYkTzb4oSly	t
-6d74761c-428c-4fd8-9c59-a2b082dbbe5e	Adario Santos	Adario Santos	\N	usuario	{}	t	2026-08-21 16:32:44.396992+00	["25341e31-cd60-4743-ad1b-658397ec5d72", "4a6f4284-a4a0-44ec-ae65-948e91bb0487"]	2026-12-11 16:21:43.315203+00	$2a$10$whDUCY28ZU74NYqg/TeBFe25fBQG3iklGzOzrcPUIHHD5wvgEzH8e	f
+6d74761c-428c-4fd8-9c59-a2b082dbbe5e	Adario Santos	Adario Santos	\N	usuario	{}	t	2026-08-21 16:32:44.396992+00	["25341e31-cd60-4743-ad1b-658397ec5d72", "4a6f4284-a4a0-44ec-ae65-948e91bb0487"]	2026-12-12 19:42:17.184723+00	$2a$10$whDUCY28ZU74NYqg/TeBFe25fBQG3iklGzOzrcPUIHHD5wvgEzH8e	f
 358463bf-2f4d-4bfa-b25d-2f077770501a	Ednarte Branco	Ednarte Branco	\N	usuario	{}	t	2026-07-24 14:18:01.978536+00	["25341e31-cd60-4743-ad1b-658397ec5d72", "0d899f11-785d-4edd-a951-bac82fae074f", "e4d4b0db-e80d-46cf-9b56-fa5f707c64aa", "4be24be4-9ca1-447d-820a-fdb4f8827ad2"]	2026-12-11 13:13:10.069027+00	$2a$10$5QPRwO/YQ.1CC1peSY39OOcvm4yyBJi.PyPGTBkS2jP0k652uxf/m	f
 37fe584d-3f95-451c-ba62-1da9b6599129	Heber Vidal	Heber Vidal	\N	admin	{}	t	2026-11-18 15:04:10.047339+00	["fc4de3dd-31fc-42f5-8de2-2d9ff773e9f7", "a0fb8e09-6b5e-454d-8de7-14c62e70fc4c", "20c57a2e-373b-495f-b937-011ca3cee784", "42a5a1f8-fff4-4159-af0c-075ed65b0809", "cbfc1750-6534-4a9b-9742-36d46f9088e8", "12d03f84-0ffa-49ef-b9dc-ee294c632343", "a08a71f7-e6bf-4198-bcc8-538da36b3575", "f07ef654-267a-452a-ad23-ce8812df5bc0", "559b08b7-60ce-4c2a-90cd-4413a9123cbb", "077f7dd5-4aba-407e-8cfa-b5cb76f5e2a1", "4df2b647-9bc0-43ba-8f03-02e7eeb4256b", "a0f2c225-981e-49be-bff4-633b31fb21ef", "d7d6d6c8-9f40-4bdb-bebe-70229dfcd23b", "0c08560e-8c3f-42b8-93a4-360823a97abc", "8fb22fad-feb9-4446-87af-e42fdf83e423", "6b0145c0-8a36-413a-84bf-9ac8a1c6c5b1", "69e37927-eaed-42c8-9959-da13905e6fc9", "c6f8866b-0ea1-4810-886d-ee0926c4fd18", "25341e31-cd60-4743-ad1b-658397ec5d72", "4fea7f8e-8b40-4cb4-a6b6-077ecdfdc25b", "c2096d7c-a212-4365-9d85-3151167e0436", "7d3ffdc6-837d-446c-bf67-383e69268451", "f1b4fe50-69ba-4443-aa10-53e4d8d124c7", "ca0aeaf5-7ec0-4356-8fc3-94f1cdcb74ae", "a40dff69-3824-4b4a-a9a0-f1317cd79d15", "ee11d856-5a44-4f7e-8a12-8f1b7ea77460", "3de411ab-2a70-4a1e-9283-420734cce3fe", "170460df-5595-43a8-9648-014fb8b35595", "0ea37ce8-5f9d-4270-ac46-73e6c169c6d2", "9eec3ea6-e312-4821-a0e0-db44ac37ca87", "3bd8994a-2652-4f14-a89e-eec4edbf4b00", "cdf20f78-a409-4306-b0f2-efb6fbf9d905", "8510fe11-35bd-4772-ac9a-073bbd0ff197", "14d12f35-cd36-4357-9b1e-2e284d11e6a7", "45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f", "e4d4b0db-e80d-46cf-9b56-fa5f707c64aa", "fecd46b3-7f55-4fa2-b0f6-02e351793a4f", "a999f677-cd94-426b-859d-7f6b9f64bc66", "ae387bdc-cf9e-4d3a-ad30-5a16e85801bc", "4a6f4284-a4a0-44ec-ae65-948e91bb0487", "42411744-84b3-4bd5-b7e8-c0536820b3e3", "4be24be4-9ca1-447d-820a-fdb4f8827ad2"]	\N	$2a$10$1hHD/rlE2ZkcG6WZg5vbPu/QBvRrx9adXyK2eXA4xiRgbSL403TFu	t
 c9b6cb02-abbf-4270-86ee-03f845e5044d	Fabio Souza	Fabio Souza	\N	gerente	{}	t	2026-10-29 15:42:22.861775+00	["0ea37ce8-5f9d-4270-ac46-73e6c169c6d2", "4a6f4284-a4a0-44ec-ae65-948e91bb0487"]	2026-10-29 16:38:38.053899+00	$2a$10$0MgstFb2DXw6vWj1sDhAVOUa5ob.KEWaQlt6DiQUCzRzs4DopP8la	t
 a3268aaa-bc4f-435b-88e8-2042fe76f0e8	Sandro Almada	Sandro Almada	\N	gerente	{}	t	2026-08-04 15:32:15.552102+00	["45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f"]	\N	$2a$10$5PJIDsGPDrDTA/tZZtx/0.qbITh3TqthV3/zK90x94aIEJXTNyknS	t
 d2c09876-6641-45f8-88cc-776e35744711	Cauan Aquino	Cauan Aquino	\N	usuario	{}	t	2026-06-25 11:58:55.758549+00	["25341e31-cd60-4743-ad1b-658397ec5d72"]	2026-12-11 14:30:51.536568+00	$2a$10$prE8EgbrETjpP1Hjz4RbiOCG2CqIrEWWVvNikZFQBG3Z.4vYSIYoi	f
 95ec5aeb-657c-45e1-aec5-3e21323de199	Suellen Uemoto	Suellen Uemoto	\N	usuario	{}	t	2026-06-17 15:40:05.649298+00	["c2096d7c-a212-4365-9d85-3151167e0436", "0ea37ce8-5f9d-4270-ac46-73e6c169c6d2"]	2026-12-01 11:46:35.319922+00	$2a$10$KnIZyDXMiwI/TrJGY0U5suOD.bn/824CkEVOdLaJeNdWbr1NmlD8m	f
-13625074-77a3-4ded-8309-902a25409260	Jeziel Assis	Jeziel Assis	\N	usuario	{0d899f11-785d-4edd-a951-bac82fae074f}	t	2026-06-04 11:23:45.696441+00	["45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f"]	2026-12-11 16:16:42.512407+00	$2a$10$vRp0cfIxi2xre7WTMuElDOIYJP3cCV0GTlaaPrX49PW8EQlZLusEe	f
 6cce2bfc-8eaf-4dc8-9e97-0af5b0fb0978	Andressa Pereira Sampaio Garcia	Andressa Garcia	\N	usuario	{}	t	2026-06-17 15:41:59.420263+00	["0ea37ce8-5f9d-4270-ac46-73e6c169c6d2"]	2026-12-11 18:47:53.154696+00	$2a$10$0bC3mOG2BcBL9VoPSpQOb.IsLdfYVk42p.ZnosCM4hIgzLfgCXaDq	f
+13625074-77a3-4ded-8309-902a25409260	Jeziel Assis	Jeziel Assis	\N	usuario	{0d899f11-785d-4edd-a951-bac82fae074f}	t	2026-06-04 11:23:45.696441+00	["45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f"]	2026-12-12 11:24:21.488134+00	$2a$10$vRp0cfIxi2xre7WTMuElDOIYJP3cCV0GTlaaPrX49PW8EQlZLusEe	f
 4d2716ad-2d59-4e02-9779-1c43f6b6d859	Teste	teste	\N	usuario	{}	t	2026-09-18 14:30:07.262129+00	["45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f"]	2026-11-25 11:03:09.957468+00	$2a$10$C4j.Ad1OIS6VpEZ.nOB34.XYKRoPYgcCYihLlw/bQYvnIrahpDkjO	f
 5c9c9f93-610b-4fe2-b951-f4c9db4a45eb	Saulo Honma	Saulo Honma	\N	admin	{}	t	2026-10-06 14:12:17.170663+00	["fc4de3dd-31fc-42f5-8de2-2d9ff773e9f7", "a0fb8e09-6b5e-454d-8de7-14c62e70fc4c", "20c57a2e-373b-495f-b937-011ca3cee784", "42a5a1f8-fff4-4159-af0c-075ed65b0809", "cbfc1750-6534-4a9b-9742-36d46f9088e8", "12d03f84-0ffa-49ef-b9dc-ee294c632343", "a08a71f7-e6bf-4198-bcc8-538da36b3575", "f07ef654-267a-452a-ad23-ce8812df5bc0", "559b08b7-60ce-4c2a-90cd-4413a9123cbb", "077f7dd5-4aba-407e-8cfa-b5cb76f5e2a1", "4df2b647-9bc0-43ba-8f03-02e7eeb4256b", "a0f2c225-981e-49be-bff4-633b31fb21ef", "d7d6d6c8-9f40-4bdb-bebe-70229dfcd23b", "0c08560e-8c3f-42b8-93a4-360823a97abc", "8fb22fad-feb9-4446-87af-e42fdf83e423", "6b0145c0-8a36-413a-84bf-9ac8a1c6c5b1", "69e37927-eaed-42c8-9959-da13905e6fc9", "c6f8866b-0ea1-4810-886d-ee0926c4fd18", "25341e31-cd60-4743-ad1b-658397ec5d72", "4fea7f8e-8b40-4cb4-a6b6-077ecdfdc25b", "c2096d7c-a212-4365-9d85-3151167e0436", "7d3ffdc6-837d-446c-bf67-383e69268451", "f1b4fe50-69ba-4443-aa10-53e4d8d124c7", "ca0aeaf5-7ec0-4356-8fc3-94f1cdcb74ae", "a40dff69-3824-4b4a-a9a0-f1317cd79d15", "ee11d856-5a44-4f7e-8a12-8f1b7ea77460", "3de411ab-2a70-4a1e-9283-420734cce3fe", "170460df-5595-43a8-9648-014fb8b35595", "0ea37ce8-5f9d-4270-ac46-73e6c169c6d2", "9eec3ea6-e312-4821-a0e0-db44ac37ca87", "3bd8994a-2652-4f14-a89e-eec4edbf4b00", "cdf20f78-a409-4306-b0f2-efb6fbf9d905", "8510fe11-35bd-4772-ac9a-073bbd0ff197", "14d12f35-cd36-4357-9b1e-2e284d11e6a7", "45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f", "e4d4b0db-e80d-46cf-9b56-fa5f707c64aa", "fecd46b3-7f55-4fa2-b0f6-02e351793a4f", "a999f677-cd94-426b-859d-7f6b9f64bc66", "ae387bdc-cf9e-4d3a-ad30-5a16e85801bc"]	\N	$2a$10$2S0e0v4kT1Z7R00bCYYM0eV0t1JvcK3iz5piM4Vxwas306/r8teSa	t
 1a6edaba-1751-4778-96e4-fb4941fd5fc8	Fabio Santana	Fabio Santana	\N	gerente	{}	t	2026-09-15 17:21:33.957236+00	["fc4de3dd-31fc-42f5-8de2-2d9ff773e9f7", "a0fb8e09-6b5e-454d-8de7-14c62e70fc4c", "20c57a2e-373b-495f-b937-011ca3cee784", "42a5a1f8-fff4-4159-af0c-075ed65b0809", "cbfc1750-6534-4a9b-9742-36d46f9088e8", "12d03f84-0ffa-49ef-b9dc-ee294c632343", "a08a71f7-e6bf-4198-bcc8-538da36b3575", "f07ef654-267a-452a-ad23-ce8812df5bc0", "559b08b7-60ce-4c2a-90cd-4413a9123cbb", "077f7dd5-4aba-407e-8cfa-b5cb76f5e2a1", "4df2b647-9bc0-43ba-8f03-02e7eeb4256b", "a0f2c225-981e-49be-bff4-633b31fb21ef", "d7d6d6c8-9f40-4bdb-bebe-70229dfcd23b", "0c08560e-8c3f-42b8-93a4-360823a97abc", "8fb22fad-feb9-4446-87af-e42fdf83e423", "6b0145c0-8a36-413a-84bf-9ac8a1c6c5b1", "69e37927-eaed-42c8-9959-da13905e6fc9", "c6f8866b-0ea1-4810-886d-ee0926c4fd18", "25341e31-cd60-4743-ad1b-658397ec5d72", "4fea7f8e-8b40-4cb4-a6b6-077ecdfdc25b", "c2096d7c-a212-4365-9d85-3151167e0436", "7d3ffdc6-837d-446c-bf67-383e69268451", "f1b4fe50-69ba-4443-aa10-53e4d8d124c7", "ca0aeaf5-7ec0-4356-8fc3-94f1cdcb74ae", "a40dff69-3824-4b4a-a9a0-f1317cd79d15", "ee11d856-5a44-4f7e-8a12-8f1b7ea77460", "3de411ab-2a70-4a1e-9283-420734cce3fe", "170460df-5595-43a8-9648-014fb8b35595", "0ea37ce8-5f9d-4270-ac46-73e6c169c6d2", "9eec3ea6-e312-4821-a0e0-db44ac37ca87", "3bd8994a-2652-4f14-a89e-eec4edbf4b00", "cdf20f78-a409-4306-b0f2-efb6fbf9d905", "8510fe11-35bd-4772-ac9a-073bbd0ff197", "14d12f35-cd36-4357-9b1e-2e284d11e6a7", "45808c6d-a0b7-4ecc-8622-578e26ed4515", "0d899f11-785d-4edd-a951-bac82fae074f", "e4d4b0db-e80d-46cf-9b56-fa5f707c64aa", "fecd46b3-7f55-4fa2-b0f6-02e351793a4f", "a999f677-cd94-426b-859d-7f6b9f64bc66", "ae387bdc-cf9e-4d3a-ad30-5a16e85801bc"]	\N	$2a$10$CQnFTkzvnvkiF3WdqbPCj.J/pIa1/F1ijY5gYqb6rEz94b9Bu.M0S	t
@@ -29106,6 +29102,9 @@ f42beae2-34c8-4695-92da-7c63a8979f80	Cauan Aquino	\N	Entrou no sistema	Chrome ·
 edd112ff-1e51-4d1e-b859-16007bfe196e	Jeziel Assis	\N	Entrou no sistema	Chrome · Windows	Jeziel Assis	2026-12-11 16:16:44.019028+00
 ca34655a-f789-4bc2-b0f2-f60f1f1f7ec3	Adario Santos	\N	Entrou no sistema	Chrome · Windows	Adario Santos	2026-12-11 16:21:44.620666+00
 7f1d66e4-5993-4cef-b534-d4e1d664ebb0	Andressa Garcia	\N	Entrou no sistema	Chrome · Windows	Andressa Pereira Sampaio Garcia	2026-12-11 18:47:54.67734+00
+682c233a-e352-422b-aada-c4331b62784f	Adario Santos	\N	Entrou no sistema	Chrome · Windows	Adario Santos	2026-12-12 09:55:30.435553+00
+0504cc7f-f95e-4b24-9706-aba49cdc6add	Jeziel Assis	\N	Entrou no sistema	Chrome · Windows	Jeziel Assis	2026-12-12 11:24:23.053984+00
+6e431caf-2933-4ed8-9cdc-4868ddcc400c	Adario Santos	\N	Entrou no sistema	Chrome · Windows	Adario Santos	2026-12-12 19:42:18.532961+00
 \.
 
 
@@ -35172,5 +35171,5 @@ CREATE EVENT TRIGGER pgrst_drop_watch ON sql_drop
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Agjmm5hRalm4copPcH31PJUEsFfZQPW8cX8eTvF6cDit34zlRVOvlRjcQwxoo8j
+\unrestrict jFggg6PZxJ50BtBiInbI64bEnGaOv3kSpR4fbbneqPu9zld03iyPyrMMg4TfsEh
 
