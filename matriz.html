@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Matriz de Comunicação — GTEL</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<style>
+:root{
+--primary:#1F5FA6;--primary-dark:#123F73;--primary-light:#E3EEFB;
+--accent:#E56F00;--accent-light:#FFF1E3;--navy:#123F73;
+--bg:#F3F6FB;--surface:#fff;--border:#DCE5F0;
+--text:#1a1a1a;--text-muted:#6B7280;--danger:#E24B4A;--danger-light:#FCEBEB;
+--radius:8px;--radius-lg:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-text-size-adjust:100%}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar i{font-size:24px}
+.topbar h1{font-family:Sora,sans-serif;font-size:18px;margin:0;font-weight:700}
+.topbar small{display:block;font-size:12px;opacity:.8;font-weight:400;font-family:'Plus Jakarta Sans',sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 20px 40px}
+.msg{max-width:480px;margin:80px auto;text-align:center;padding:30px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg)}
+.msg i{font-size:40px;color:var(--text-muted)}
+.msg h2{font-family:Sora,sans-serif;margin:10px 0 6px;font-size:18px;color:var(--navy)}
+.msg p{margin:0;color:var(--text-muted);font-size:13.5px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.kpi-ic{width:38px;height:38px;border-radius:10px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.kpi:nth-child(2) .kpi-ic{background:var(--accent-light);color:var(--accent)}
+.kpi-v{font-family:Sora,sans-serif;font-size:22px;font-weight:700;line-height:1.1;color:var(--navy)}
+.kpi-v small{font-size:12px;font-weight:500;color:var(--text-muted);margin-left:3px}
+.kpi-l{font-size:12px;color:var(--text-muted)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:16px;margin-bottom:20px;height:600px}
+.mapbox{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;min-height:300px}
+#map{position:absolute;inset:0;z-index:0}
+.maphint{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:11.5px;color:var(--text-muted);width:fit-content;max-width:calc(100% - 20px)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;flex-direction:column;min-height:0;overflow:visible}
+.panel-top{padding:14px 14px 10px;border-bottom:1px solid var(--border)}
+.busca{position:relative;margin-bottom:10px}
+.busca i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.busca input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font:inherit;font-size:14px}
+.busca input:focus{outline:2px solid var(--primary-light);border-color:var(--primary);background:#fff}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filtros .dd:last-child{grid-column:1 / -1}
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.dd-btn:hover{border-color:var(--primary)}
+.dd.open .dd-btn{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.dd-btn>i:first-child{color:var(--text-muted);font-size:15px}
+.dd-l{color:var(--text-muted);flex:none}
+.dd-v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--text-muted);text-align:right}
+.dd-v.on{color:var(--primary)}
+.dd-pop{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1200;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(15,47,87,.18);padding:8px;min-width:220px}
+.dd:nth-child(even) .dd-pop{left:auto;right:0}
+.dd.open .dd-pop{display:block}
+.dd-q{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:13px;margin-bottom:6px}
+.dd-list{max-height:240px;overflow:auto}
+.dd-it{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.dd-it:hover{background:var(--bg)}
+.dd-it input{accent-color:var(--primary);width:16px;height:16px;flex:none}
+.dd-it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-it em{font-style:normal;font-size:11.5px;color:var(--text-muted)}
+.dd-vazio{padding:10px;color:var(--text-muted);font-size:12.5px}
+.dd-clear{margin-top:6px;width:100%;padding:7px;border:0;background:var(--bg);border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--primary);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--primary-light);color:var(--primary-dark);border-radius:99px;padding:3px 6px 3px 10px;font-size:12px;font-weight:600;max-width:100%}
+.chip button{border:0;background:transparent;cursor:pointer;color:inherit;font-size:14px;line-height:1;padding:2px 4px}
+.chip.limpar{background:#fff;border:1px solid var(--border);color:var(--text-muted);cursor:pointer;padding:3px 10px}
+.lista-head{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 6px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-muted)}
+.lista-head em{font-style:normal;font-weight:400;text-transform:none;font-size:11px}
+.cidade-q{margin:0 14px 8px}
+.cidades{flex:1;overflow:auto;padding:0 8px 8px;min-height:120px}
+.cid{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.cid:hover{background:var(--bg)}
+.cid.on{background:var(--accent-light);color:#9A4A00;font-weight:600}
+.cid span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cid em{font-style:normal;font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.res-tit{font-family:Sora,sans-serif;font-weight:700;color:var(--navy);font-size:16px}
+.seg{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--text-muted);display:flex;gap:5px;align-items:center}
+.seg button.on{background:var(--primary);color:#fff}
+.grupo{margin-bottom:22px}
+.grupo-h{display:flex;align-items:center;gap:6px;font-family:Sora,sans-serif;font-weight:700;color:var(--navy);margin-bottom:10px;font-size:14.5px}
+.grupo-h i{color:var(--accent)}
+.grupo-h span{font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:12px;color:var(--text-muted);margin-left:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;display:flex;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.card-b{min-width:0;flex:1}
+.nome{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cargo{font-size:12.5px;color:var(--text-muted);margin-bottom:4px}
+.obra{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--navy);margin-bottom:2px}
+.obra b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obra em{font-style:normal;font-family:monospace;font-size:11px;background:var(--bg);border-radius:5px;padding:1px 5px;color:var(--text-muted)}
+.gest{font-size:11.5px;color:var(--text-muted);margin-bottom:6px}
+.contato{display:flex;flex-wrap:wrap;gap:6px}
+.contato a{display:inline-flex;align-items:center;gap:4px;font-size:12px;text-decoration:none;color:var(--primary);background:var(--primary-light);border-radius:8px;padding:5px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contato a.wa{background:#E3F6E8;color:#1B7A3A}
+.contato a i{font-size:14px;flex:none}
+.tabela{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:820px}
+th{background:var(--bg);text-align:left;padding:9px 10px;font-size:11.5px;text-transform:uppercase;color:var(--text-muted);position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--border);vertical-align:top}
+.vazio{padding:40px 10px;text-align:center;color:var(--text-muted)}
+.mx-pin{border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;font-family:Sora,sans-serif}
+@media(max-width:900px){
+  .wrap{padding:12px 12px 30px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi:last-child{grid-column:1 / -1}
+  .top{grid-template-columns:1fr;height:auto}
+  .mapbox{height:300px}
+  .cidades{max-height:260px}
+  .cards{grid-template-columns:1fr}
+  .topbar{padding:12px 14px}
+  .dd-pop{position:fixed;left:12px!important;right:12px!important;top:auto;bottom:12px;max-height:70vh;z-index:3000}
+  .dd-list{max-height:45vh}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><i class="ti ti-map-2"></i><div><h1>Matriz de Comunicação</h1><small id="sub">Carregando…</small></div></div>
+<div class="wrap" id="app"><div class="msg"><i class="ti ti-loader"></i><p>Carregando contatos…</p></div></div>
+
+<script>
+const SUPABASE_URL='https://lqggoshphakeuufibdno.supabase.co';
+const SUPABASE_KEY='sb_publishable_QlnJaa5xdUXePvXFV6QFwQ_AmMk639T';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const semAcento=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+let dados=[];
+let sel={cidade:[],uf:[],obra:[],cargo:[],gestor:[]};
+let busca='',cidQ='',view='cards',aberto=null;
+const ddq={};
+let map=null,markers={};
+
+// ── Cidades: nome canônico (prefere a grafia com acento) ─────────────────────
+const canon={};
+function prepararCidades(){
+  dados.forEach(r=>{
+    r.cidade=(r.cidade||'').trim();r.estado=(r.estado||'').trim();
+    if(!r.cidade)return;
+    const n=semAcento(r.cidade+'|'+r.estado),cur=canon[n];
+    if(!cur||(/[^\x00-\x7F]/.test(r.cidade)&&!/[^\x00-\x7F]/.test(cur)))canon[n]=r.cidade;
+  });
+}
+const cidCanon=x=>canon[semAcento(x.cidade+'|'+x.estado)]||x.cidade;
+const CAMPOS={
+  cidade:{rot:'Cidade',ic:'ti-map-pin',get:x=>x.cidade?cidCanon(x)+(x.estado?' — '+x.estado:''):''},
+  uf:{rot:'Estado',ic:'ti-flag',get:x=>x.estado||''},
+  obra:{rot:'Obra',ic:'ti-building-factory-2',get:x=>(x.obra||'').trim()},
+  cargo:{rot:'Cargo',ic:'ti-id-badge-2',get:x=>x.cargo||''},
+  gestor:{rot:'Gestor',ic:'ti-user-star',get:x=>x.gestor_obra||''},
+};
+
+// ── Coordenadas ──────────────────────────────────────────────────────────────
+const COORDS={
+  'aliança|pe':[-7.62,-35.19],'amarante|pi':[-6.25,-42.85],'arujá|sp':[-23.40,-46.32],
+  'barueri|sp':[-23.51,-46.88],'boa esperança do sul|sp':[-21.99,-48.39],'borda da mata|mg':[-22.26,-46.18],
+  'botucatu|sp':[-22.89,-48.45],'brumado|ba':[-14.20,-41.66],'campinas|sp':[-22.91,-47.06],
+  'campo mourão|pr':[-24.05,-52.38],'catalão|go':[-18.17,-47.95],'caçapava|sp':[-23.10,-45.71],
+  'cuiabá|mt':[-15.60,-56.10],'curitiba|pr':[-25.43,-49.27],'gavião peixoto|sp':[-21.80,-48.49],
+  'getulina|sp':[-21.76,-50.00],'itatiaia|rj':[-22.49,-44.56],'jaguaruana|ce':[-4.83,-37.78],
+  'narandiba|sp':[-22.62,-51.49],'osasco|sp':[-23.53,-46.79],'paulinia|sp':[-22.76,-47.15],'rio de janeiro|rj':[-22.91,-43.17],
+  'salto|sp':[-23.20,-47.29],'santa rita de caldas|mg':[-22.17,-46.40],'sorocaba|sp':[-23.50,-47.46],
+  'são josé dos campos|sp':[-23.18,-45.88],'são paulo|sp':[-23.55,-46.63],'vargeão|sc':[-26.85,-52.13],
+  'venturosa|pe':[-8.57,-37.20],
+};
+const CAPITAIS={
+  ac:[-9.97,-67.81],al:[-9.65,-35.73],ap:[0.04,-51.07],am:[-3.12,-60.02],ba:[-12.97,-38.51],
+  ce:[-3.73,-38.53],df:[-15.78,-47.93],es:[-20.32,-40.34],go:[-16.68,-49.25],ma:[-2.53,-44.30],
+  mt:[-15.60,-56.10],ms:[-20.47,-54.62],mg:[-19.92,-43.94],pa:[-1.46,-48.50],pb:[-7.12,-34.86],
+  pr:[-25.43,-49.27],pe:[-8.05,-34.88],pi:[-5.09,-42.80],rj:[-22.91,-43.17],rn:[-5.79,-35.21],
+  rs:[-30.03,-51.23],ro:[-8.76,-63.90],rr:[2.82,-60.67],sc:[-27.59,-48.55],sp:[-23.55,-46.63],
+  se:[-10.91,-37.07],to:[-10.18,-48.33],
+};
+const COORDS_N={};Object.keys(COORDS).forEach(k=>{COORDS_N[semAcento(k)]=COORDS[k];});
+const geoChave=(c,e)=>semAcento((c||'').trim()+'|'+(e||'').trim());
+function cacheLer(){try{return JSON.parse(localStorage.getItem('gtel_geo_cache')||'{}');}catch(e){return{};}}
+function cacheSalvar(c){try{localStorage.setItem('gtel_geo_cache',JSON.stringify(c));}catch(e){}}
+async function geocodeOnline(cidade,estado){
+  const ch=geoChave(cidade,estado),cache=cacheLer();
+  if(cache[ch])return cache[ch];
+  try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&city='+encodeURIComponent(cidade)+'&state='+encodeURIComponent(estado),{headers:{Accept:'application/json'}});
+    if(!r.ok)return null;
+    const j=await r.json();if(!j||!j.length)return null;
+    const p=[parseFloat(j[0].lat),parseFloat(j[0].lon)];
+    if(isNaN(p[0])||isNaN(p[1]))return null;
+    cache[ch]=p;cacheSalvar(cache);return p;
+  }catch(e){return null;}
+}
+function coordCidade(c){
+  const ch=geoChave(c.cidade,c.estado);
+  if(COORDS_N[ch])return{coord:COORDS_N[ch],exata:true};
+  const cc=cacheLer()[ch];if(cc)return{coord:cc,exata:true};
+  const g=CAPITAIS[(c.estado||'').toLowerCase()];if(!g)return null;
+  let h=0;const s=(c.cidade||'')+(c.estado||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  return{coord:[g[0]+((h%100)/100-.5)*.5,g[1]+(((h>>7)%100)/100-.5)*.5],exata:false};
+}
+
+// ── Filtros ──────────────────────────────────────────────────────────────────
+function filtrar(ignorar,semBusca){
+  const b=semBusca?'':semAcento(busca).trim();
+  return dados.filter(x=>{
+    for(const k in sel){
+      if(k===ignorar)continue;
+      if(sel[k].length&&!sel[k].includes(CAMPOS[k].get(x)))return false;
+    }
+    if(b&&!semAcento([x.nome,x.obra,x.cargo,x.cidade,x.estado,x.email,x.crd,x.gestor_obra].join(' ')).includes(b))return false;
+    return true;
+  });
+}
+function prune(){
+  for(let i=0;i<2;i++)for(const k in sel){
+    if(!sel[k].length)continue;
+    const ok=new Set(filtrar(k,true).map(x=>CAMPOS[k].get(x)));
+    sel[k]=sel[k].filter(v=>ok.has(v));
+  }
+}
+const totalFiltros=()=>Object.values(sel).reduce((a,s)=>a+s.length,0)+(busca?1:0);
+function toggleVal(k,v){const s=sel[k],i=s.indexOf(v);if(i>=0)s.splice(i,1);else s.push(v);atualizar();}
+function limparCampo(k){sel[k]=[];atualizar();}
+function limparTudo(){for(const k in sel)sel[k]=[];busca='';const b=$('busca');if(b)b.value='';atualizar();}
+function setBusca(v){busca=v;clearTimeout(setBusca.t);setBusca.t=setTimeout(atualizar,180);}
+
+function cidadesAgrupadas(lista){
+  const g={};
+  lista.forEach(x=>{
+    const k=CAMPOS.cidade.get(x);if(!k)return;
+    if(!g[k])g[k]={chave:k,cidade:cidCanon(x),estado:x.estado,obras:new Set(),contatos:0};
+    if(x.obra)g[k].obras.add(x.obra.trim());
+    g[k].contatos++;
+  });
+  return g;
+}
+
+// ── Montagem da página ───────────────────────────────────────────────────────
+function montar(){
+  $('app').innerHTML=`
+    <div class="kpis" id="kpis"></div>
+    <div class="top">
+      <div class="mapbox"><div id="map"></div><div class="maphint" id="maphint"></div></div>
+      <aside class="panel">
+        <div class="panel-top">
+          <div class="busca"><i class="ti ti-search"></i><input id="busca" type="search" placeholder="Buscar nome, obra, cargo, cidade, e-mail…" autocomplete="off" oninput="setBusca(this.value)"></div>
+          <div class="filtros">${Object.keys(CAMPOS).map(ddHTML).join('')}</div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="lista-head"><span>Cidades</span><em>toque = só essa cidade</em></div>
+        <div class="busca cidade-q"><i class="ti ti-search"></i><input id="cid-q" type="search" placeholder="Pesquisar cidade…" autocomplete="off" oninput="cidQ=this.value;renderCidades()"></div>
+        <div class="cidades" id="cidades"></div>
+      </aside>
+    </div>
+    <div class="res-head"><div class="res-tit" id="res-tit"></div><div class="seg" id="seg"></div></div>
+    <div id="resultados"></div>`;
+  document.addEventListener('click',e=>{if(aberto&&!e.target.closest('.dd')){aberto=null;aplicarDD();}});
+  initMapa().then(atualizar);
+  atualizar();
+}
+function ddHTML(k){
+  const c=CAMPOS[k];
+  return `<div class="dd" id="dd-${k}">
+    <button type="button" class="dd-btn" onclick="toggleDD('${k}',event)"><i class="ti ${c.ic}"></i><span class="dd-l">${c.rot}</span><span class="dd-v" id="ddv-${k}">Todos</span><i class="ti ti-chevron-down"></i></button>
+    <div class="dd-pop"><input class="dd-q" placeholder="Pesquisar…" oninput="ddq['${k}']=this.value;renderDDLista('${k}')"><div class="dd-list" id="ddl-${k}"></div><button type="button" class="dd-clear" onclick="limparCampo('${k}')">Limpar ${c.rot.toLowerCase()}</button></div>
+  </div>`;
+}
+function toggleDD(k,e){e.stopPropagation();aberto=aberto===k?null:k;aplicarDD();}
+function aplicarDD(){Object.keys(CAMPOS).forEach(k=>$('dd-'+k).classList.toggle('open',aberto===k));}
+function renderDDLista(k){
+  const el=$('ddl-'+k);if(!el)return;
+  const base=filtrar(k);
+  const cont={};base.forEach(x=>{const v=CAMPOS[k].get(x);if(v)cont[v]=(cont[v]||0)+1;});
+  const q=semAcento(ddq[k]||'').trim();
+  const vals=Object.keys(cont).filter(v=>!q||semAcento(v).includes(q)).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  el.innerHTML=vals.length?vals.map(v=>`<label class="dd-it"><input type="checkbox" ${sel[k].includes(v)?'checked':''} data-k="${k}" data-v="${escHtml(v)}" onchange="toggleVal(this.dataset.k,this.dataset.v)"><span title="${escHtml(v)}">${escHtml(v)}</span><em>${cont[v]}</em></label>`).join(''):'<div class="dd-vazio">Nada encontrado</div>';
+}
+function renderCidades(){
+  const el=$('cidades');if(!el)return;
+  const lista=filtrar('cidade');
+  const g=cidadesAgrupadas(lista);
+  const q=semAcento(cidQ).trim();
+  const itens=Object.values(g).filter(c=>!q||semAcento(c.chave).includes(q)).sort((a,b)=>a.chave.localeCompare(b.chave,'pt-BR'));
+  el.innerHTML=itens.length?itens.map(c=>`<div class="cid ${sel.cidade.includes(c.chave)?'on':''}" data-c="${escHtml(c.chave)}" onclick="clickCidade(this.dataset.c,event)"><i class="ti ti-map-pin"></i><span>${escHtml(c.chave)}</span><em>${c.obras.size} obra${c.obras.size===1?'':'s'} · ${c.contatos}</em></div>`).join(''):'<div class="dd-vazio">Nenhuma cidade</div>';
+}
+function clickCidade(chave,ev){
+  const multi=ev&&(ev.shiftKey||ev.ctrlKey||ev.metaKey);
+  const on=sel.cidade.includes(chave);
+  if(multi){toggleVal('cidade',chave);return;}
+  sel.cidade=(on&&sel.cidade.length===1)?[]:[chave];
+  atualizar();
+}
+
+function atualizar(){
+  if(!$('kpis'))return;
+  prune();
+  const lista=filtrar(),total=dados.length,filtrado=totalFiltros()>0;
+  const cnt=f=>new Set(lista.map(f).filter(Boolean)).size,cntT=f=>new Set(dados.map(f).filter(Boolean)).size;
+  $('sub').textContent=filtrado?`${lista.length} de ${total} contatos`:`${total} contatos · ${cntT(x=>(x.obra||'').trim())} obras`;
+  const kpi=(ic,v,vt,l)=>`<div class="kpi"><div class="kpi-ic"><i class="ti ${ic}"></i></div><div><div class="kpi-v">${v}${filtrado?`<small>/ ${vt}</small>`:''}</div><div class="kpi-l">${l}</div></div></div>`;
+  $('kpis').innerHTML=kpi('ti-users',lista.length,total,'Contatos')+kpi('ti-building-factory-2',cnt(x=>(x.obra||'').trim()),cntT(x=>(x.obra||'').trim()),'Obras')+kpi('ti-map-pin',cnt(CAMPOS.cidade.get),cntT(CAMPOS.cidade.get),'Cidades')+kpi('ti-flag',cnt(x=>x.estado),cntT(x=>x.estado),'Estados')+kpi('ti-user-star',cnt(x=>x.gestor_obra),cntT(x=>x.gestor_obra),'Gestores');
+  Object.keys(CAMPOS).forEach(k=>{
+    const s=sel[k],v=$('ddv-'+k);
+    v.textContent=!s.length?'Todos':s.length===1?s[0]:s.length+' selecionados';v.classList.toggle('on',s.length>0);
+    renderDDLista(k);
+  });
+  aplicarDD();
+  // chips
+  const chips=[];
+  Object.keys(CAMPOS).forEach(k=>sel[k].forEach(v=>chips.push(`<span class="chip">${escHtml(v)}<button type="button" data-k="${k}" data-v="${escHtml(v)}" onclick="toggleVal(this.dataset.k,this.dataset.v)" aria-label="Remover">×</button></span>`)));
+  if(busca)chips.push(`<span class="chip">“${escHtml(busca)}”<button type="button" onclick="limparBusca()" aria-label="Remover">×</button></span>`);
+  if(chips.length>1)chips.push('<span class="chip limpar" onclick="limparTudo()">Limpar tudo</span>');
+  $('chips').innerHTML=chips.join('');
+  renderCidades();
+  // resultados
+  $('res-tit').textContent=filtrado?`${lista.length} contato${lista.length===1?'':'s'} encontrado${lista.length===1?'':'s'}`:`Todos os contatos (${total})`;
+  $('seg').innerHTML=`<button class="${view==='cards'?'on':''}" onclick="setView('cards')"><i class="ti ti-layout-grid"></i>Cards</button><button class="${view==='tabela'?'on':''}" onclick="setView('tabela')"><i class="ti ti-table"></i>Tabela</button>`;
+  $('resultados').innerHTML=lista.length?(view==='cards'?cardsHTML(lista):tabelaHTML(lista)):'<div class="vazio"><i class="ti ti-search-off" style="font-size:34px"></i><div>Nenhum contato com esses filtros.</div></div>';
+  mapaAtualizar(lista);
+}
+function limparBusca(){busca='';$('busca').value='';atualizar();}
+function setView(v){view=v;atualizar();}
+
+// ── Cards / tabela ───────────────────────────────────────────────────────────
+const iniciais=n=>{const p=String(n||'?').trim().split(/\s+/).filter(Boolean);return((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();};
+function contatoHTML(x){
+  const d=String(x.contato||'').replace(/\D/g,'');
+  const email=(x.email||'').trim();
+  return `<div class="contato">
+    ${email?`<a href="mailto:${escHtml(email)}" title="${escHtml(email)}"><i class="ti ti-mail"></i>${escHtml(email)}</a>`:''}
+    ${x.contato?`<a href="tel:+${d.length>=12?d:'55'+d}"><i class="ti ti-phone"></i>${escHtml(x.contato)}</a>`:''}
+    ${(d.length===10||d.length===11)?`<a class="wa" href="https://wa.me/55${d}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>WhatsApp</a>`:''}
+    ${!email&&!x.contato?'<span style="color:var(--text-muted);font-size:12px">Sem contato</span>':''}
+  </div>`;
+}
+function cardsHTML(lista){
+  const grupos={};
+  lista.forEach(x=>{const k=CAMPOS.cidade.get(x)||'Sem cidade';(grupos[k]=grupos[k]||[]).push(x);});
+  return Object.keys(grupos).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(k=>{
+    const itens=grupos[k].slice().sort((a,b)=>(a.obra||'').localeCompare(b.obra||'','pt-BR')||(a.nome||'').localeCompare(b.nome||'','pt-BR'));
+    const nObras=new Set(itens.map(x=>(x.obra||'').trim()).filter(Boolean)).size;
+    return `<section class="grupo"><div class="grupo-h"><i class="ti ti-map-pin"></i>${escHtml(k)}<span>${nObras} obra${nObras===1?'':'s'} · ${itens.length} contato${itens.length===1?'':'s'}</span></div>
+      <div class="cards">${itens.map(x=>`<div class="card"><div class="av">${escHtml(iniciais(x.nome))}</div><div class="card-b">
+        <div class="nome" title="${escHtml((x.nome||'').trim())}">${escHtml((x.nome||'—').trim())}</div>
+        <div class="cargo">${escHtml(x.cargo||'—')}</div>
+        <div class="obra"><i class="ti ti-building-factory-2"></i><b title="${escHtml((x.obra||'').trim())}">${escHtml((x.obra||'—').trim())}</b>${x.crd?`<em>${escHtml(x.crd)}</em>`:''}</div>
+        ${x.gestor_obra?`<div class="gest">Gestor: ${escHtml(x.gestor_obra)}</div>`:''}
+        ${contatoHTML(x)}</div></div>`).join('')}</div></section>`;
+  }).join('');
+}
+function tabelaHTML(lista){
+  const l=lista.slice().sort((a,b)=>(a.obra||'').localeCompare(b.obra||'','pt-BR')||(a.nome||'').localeCompare(b.nome||'','pt-BR'));
+  return `<div class="tabela"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Obra</th><th>CRD</th><th>Cidade/UF</th><th>Gestor</th><th>Contato</th></tr></thead><tbody>${l.map(x=>`<tr>
+    <td style="font-weight:600">${escHtml((x.nome||'—').trim())}</td><td>${escHtml(x.cargo||'—')}</td><td>${escHtml((x.obra||'—').trim())}</td>
+    <td style="font-family:monospace">${escHtml(x.crd||'—')}</td><td>${escHtml([x.cidade,x.estado].filter(Boolean).join(' — ')||'—')}</td>
+    <td>${escHtml(x.gestor_obra||'—')}</td><td>${contatoHTML(x)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// ── Mapa ─────────────────────────────────────────────────────────────────────
+async function initMapa(){
+  if(typeof L==='undefined')return;
+  map=L.map('map',{scrollWheelZoom:true,zoomControl:true}).setView([-15,-50],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(map);
+  markers={};let semExata=0;
+  Object.values(cidadesAgrupadas(dados)).forEach(c=>{
+    const r=coordCidade(c);if(!r)return;
+    if(!r.exata)semExata++;
+    const m=L.marker(r.coord,{icon:L.divIcon({className:'',html:'',iconSize:[10,10]})}).addTo(map);
+    m.on('click',e=>clickCidade(c.chave,e.originalEvent));
+    markers[c.chave]={marker:m,coord:r.coord,cidade:c,exata:r.exata};
+  });
+  $('maphint').innerHTML=`<i class="ti ti-click"></i> O mapa mostra só o que está filtrado. Toque num pin para ver as obras da cidade${semExata?` · ${semExata} cidade(s) posicionada(s) aproximadamente`:''}`;
+  setTimeout(()=>map.invalidateSize(),150);
+  if(semExata)refinar();
+}
+async function refinar(){
+  const m0=map;
+  for(const o of Object.values(markers).filter(o=>!o.exata)){
+    if(map!==m0)return;
+    const p=await geocodeOnline(o.cidade.cidade,o.cidade.estado);
+    if(p){o.coord=p;o.exata=true;o.marker.setLatLng(p);map._assin='';}
+    await new Promise(r=>setTimeout(r,1100));
+  }
+  atualizar();
+}
+function mapaAtualizar(lista){
+  if(!map)return;
+  const gVis=cidadesAgrupadas(lista);
+  Object.entries(markers).forEach(([chave,o])=>{
+    const on=sel.cidade.includes(chave),vis=gVis[chave],n=vis?vis.contatos:0;
+    if(!n){if(map.hasLayer(o.marker))map.removeLayer(o.marker);return;}
+    if(!map.hasLayer(o.marker))o.marker.addTo(map);
+    const tam=on?34:Math.min(32,18+Math.round(Math.sqrt(n)*3));
+    const cor=on?'#E56F00':'#1F5FA6';
+    o.marker.setIcon(L.divIcon({className:'',iconSize:[tam,tam],iconAnchor:[tam/2,tam/2],html:`<div class="mx-pin" style="width:${tam}px;height:${tam}px;background:${cor}">${tam>=22?n:''}</div>`}));
+    o.marker.setZIndexOffset(on?1000:100);
+    o.marker.unbindTooltip();
+    o.marker.bindTooltip(`<strong>${escHtml(o.cidade.cidade)} — ${escHtml(o.cidade.estado||'')}</strong><br>${vis.obras.size} obra(s) · ${n} contato(s)`,{direction:'top',offset:[0,-tam/2]});
+  });
+  const chaves=sel.cidade.length?sel.cidade:[...new Set(lista.map(CAMPOS.cidade.get).filter(Boolean))];
+  const pts=chaves.map(c=>markers[c]&&markers[c].coord).filter(Boolean);
+  if(!pts.length)return;
+  const ass=pts.map(p=>p.join(',')).join(';');
+  if(map._assin===ass)return;
+  map._assin=ass;
+  if(pts.length===1)map.flyTo(pts[0],9,{duration:.6});
+  else map.flyToBounds(pts,{padding:[50,50],maxZoom:8,duration:.6});
+}
+
+// ── Carregamento (só com o código do link) ───────────────────────────────────
+function aviso(ic,t,p){$('app').innerHTML=`<div class="msg"><i class="ti ${ic}"></i><h2>${t}</h2><p>${p}</p></div>`;$('sub').textContent='';}
+(async function iniciar(){
+  const token=new URLSearchParams(location.search).get('t');
+  if(!token){aviso('ti-link-off','Link incompleto','Peça o link de consulta novamente a quem enviou.');return;}
+  try{
+    const{data,error}=await sb.rpc('matriz_publica',{p_token:token});
+    if(error)throw error;
+    if(data===null){aviso('ti-lock','Link desativado ou inválido','Este link não está mais ativo. Peça um novo link a quem enviou.');return;}
+    dados=data;prepararCidades();montar();
+  }catch(e){
+    console.error(e);
+    aviso('ti-wifi-off','Não foi possível carregar','Verifique sua internet e tente novamente em instantes.');
+  }
+})();
+</script>
+</body>
+</html>
