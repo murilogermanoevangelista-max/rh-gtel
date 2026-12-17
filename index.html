@@ -11630,6 +11630,68 @@ function mxDDHTML(k){
 }
 
 // ── Estilos (injetados uma vez) ──────────────────────────────────────────────
+// ── Link público de consulta (página matriz.html, sem login) ─────────────────
+// Banco: script sql/matriz_link_publico.sql (rodar 1x no Supabase).
+function mxLinkUrl(token){return new URL('matriz.html?t='+encodeURIComponent(token),location.href).href;}
+async function mxAbrirCompartilhar(){
+  closeModal('modal-mx-share');
+  document.body.insertAdjacentHTML('beforeend',`
+    <div class="modal-overlay" id="modal-mx-share" onclick="if(event.target===this)closeModal('modal-mx-share')">
+      <div class="modal" style="max-width:560px">
+        <div class="modal-header">
+          <span class="modal-title"><i class="ti ti-share"></i> Compartilhar a Matriz de Comunicação</span>
+          <button class="btn btn-sm" onclick="closeModal('modal-mx-share')"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body" id="mx-share-body"><div class="loading"><i class="ti ti-loader ti-spin"></i> Carregando...</div></div>
+      </div>
+    </div>`);
+  await mxShareRender();
+}
+function mxShareErro(error){
+  return rpcAusente(error)
+    ?'Falta preparar o banco: rode o script <b>sql/matriz_link_publico.sql</b> no Supabase (uma vez só) e tente de novo.'
+    :'Erro: '+escHtml(error.message||'tente novamente');
+}
+async function mxShareRender(){
+  const body=document.getElementById('mx-share-body');if(!body)return;
+  const{data:token,error}=await sb.rpc('matriz_link_obter');
+  if(error){body.innerHTML=`<div style="padding:12px;background:var(--danger-light);border-radius:var(--radius);font-size:13px;color:var(--danger)">${mxShareErro(error)}</div>`;return;}
+  const aviso='<div style="font-size:12px;color:var(--text-muted);margin-top:12px;line-height:1.5">Quem tiver o link vê os nomes, cargos, e-mails e telefones da Matriz, sem precisar de login. O link mostra sempre os dados mais recentes: depois de importar a planilha aqui, ele já atualiza. Se o link for parar em quem não deve, desative ou gere um novo.</div>';
+  if(!token){
+    body.innerHTML=`<div style="font-size:13.5px;margin-bottom:14px">Ainda não existe um link de consulta ativo.</div>
+      <button class="btn btn-primary" onclick="mxShareGerar()"><i class="ti ti-link"></i> Gerar link</button>${aviso}`;
+    return;
+  }
+  const url=mxLinkUrl(token);
+  body.innerHTML=`<div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Link ativo</div>
+    <div style="display:flex;gap:8px"><input id="mx-share-url" readonly value="${escHtml(url)}" onclick="this.select()" style="flex:1;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:12.5px;background:var(--bg)">
+      <button class="btn btn-primary" onclick="mxShareCopiar()"><i class="ti ti-copy"></i> Copiar</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn btn-sm" href="${escHtml(url)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Abrir</a>
+      <button class="btn btn-sm" onclick="mxShareGerar(true)"><i class="ti ti-refresh"></i> Gerar um novo (invalida este)</button>
+      <button class="btn btn-sm" style="color:var(--danger)" onclick="mxShareDesativar()"><i class="ti ti-link-off"></i> Desativar</button>
+    </div>${aviso}`;
+}
+async function mxShareCopiar(){
+  const el=document.getElementById('mx-share-url');if(!el)return;
+  try{await navigator.clipboard.writeText(el.value);}catch(e){el.select();document.execCommand('copy');}
+  showToast('Link copiado!');
+}
+async function mxShareGerar(troca){
+  if(troca&&!confirm('Gerar um novo link? O link atual deixa de funcionar para quem já recebeu.'))return;
+  const{error}=await sb.rpc('matriz_link_gerar',{p_usuario:currentUser?.nome||currentUser?.usuario||null});
+  if(error){showToast(error.message||'Erro ao gerar o link','error');return;}
+  showToast('Link gerado!');
+  await mxShareRender();
+}
+async function mxShareDesativar(){
+  if(!confirm('Desativar o link? Quem tem o link deixa de conseguir abrir a página.'))return;
+  const{error}=await sb.rpc('matriz_link_desativar');
+  if(error){showToast(error.message||'Erro ao desativar','error');return;}
+  showToast('Link desativado');
+  await mxShareRender();
+}
+
 function mxInjetarCss(){
   if(document.getElementById('mx-style'))return;
   const s=document.createElement('style');s.id='mx-style';
@@ -11739,6 +11801,7 @@ function renderMatriz(){
     <div class="page-header">
       <div><div class="page-title">Matriz de Comunicação</div><div class="page-subtitle" id="mx-sub"></div></div>
       <div style="display:flex;gap:8px">
+        ${perfilGestao()?'<button class="btn btn-sm" onclick="mxAbrirCompartilhar()" title="Link de consulta para quem não tem acesso ao sistema"><i class="ti ti-share"></i> Compartilhar</button>':''}
         <button class="btn btn-sm" onclick="openImportMatriz()"><i class="ti ti-upload"></i> Importar planilha</button>
         <button class="btn btn-sm" onclick="exportMatrizExcel()"><i class="ti ti-file-type-xls"></i> Excel</button>
       </div>
