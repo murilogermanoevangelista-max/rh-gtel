@@ -11495,7 +11495,7 @@ const COORDS_CIDADES={
   'campo mourão|pr':[-24.05,-52.38],'catalão|go':[-18.17,-47.95],'caçapava|sp':[-23.10,-45.71],
   'cuiabá|mt':[-15.60,-56.10],'curitiba|pr':[-25.43,-49.27],'gavião peixoto|sp':[-21.80,-48.49],
   'getulina|sp':[-21.76,-50.00],'itatiaia|rj':[-22.49,-44.56],'jaguaruana|ce':[-4.83,-37.78],
-  'narandiba|sp':[-22.62,-51.49],'paulinia|sp':[-22.76,-47.15],'rio de janeiro|rj':[-22.91,-43.17],
+  'narandiba|sp':[-22.62,-51.49],'osasco|sp':[-23.53,-46.79],'paulinia|sp':[-22.76,-47.15],'rio de janeiro|rj':[-22.91,-43.17],
   'salto|sp':[-23.20,-47.29],'santa rita de caldas|mg':[-22.17,-46.40],'sorocaba|sp':[-23.50,-47.46],
   'são josé dos campos|sp':[-23.18,-45.88],'são paulo|sp':[-23.55,-46.63],'vargeão|sc':[-26.85,-52.13],
   'venturosa|pe':[-8.57,-37.20],
@@ -11906,9 +11906,42 @@ function mxTabelaHTML(lista){
 }
 
 // ── Mapa ─────────────────────────────────────────────────────────────────────
+// Cache de posições buscadas online (cidades que não estão na lista fixa). Fica salvo no navegador.
+function _geoCacheLer(){try{return JSON.parse(localStorage.getItem('gtel_geo_cache')||'{}');}catch(e){return{};}}
+function _geoCacheSalvar(c){try{localStorage.setItem('gtel_geo_cache',JSON.stringify(c));}catch(e){}}
+function _geoChave(cidade,estado){return _semAcento((cidade||'').trim()+'|'+(estado||'').trim());}
+async function geocodeOnline(cidade,estado){
+  const chave=_geoChave(cidade,estado);
+  const cache=_geoCacheLer();
+  if(cache[chave])return cache[chave];
+  try{
+    const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&city='+encodeURIComponent(cidade||'')+'&state='+encodeURIComponent(estado||'');
+    const r=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!r.ok)return null;
+    const j=await r.json();
+    if(!j||!j.length)return null;
+    const p=[parseFloat(j[0].lat),parseFloat(j[0].lon)];
+    if(isNaN(p[0])||isNaN(p[1]))return null;
+    cache[chave]=p;_geoCacheSalvar(cache);
+    return p;
+  }catch(e){console.warn('Geocodificação online falhou:',e);return null;}
+}
+// Refina no mapa as cidades que estavam só aproximadas (sem coordenada própria)
+async function mxRefinarAproximadas(map){
+  const pend=Object.values(_mxMarkers).filter(o=>!o.exata);
+  for(const o of pend){
+    if(_matrizMapInstance!==map)return; // mapa foi recriado
+    const p=await geocodeOnline(o.cidade.cidade,o.cidade.estado);
+    if(p){o.coord=p;o.exata=true;o.marker.setLatLng(p);map._mxAssin='';}
+    await new Promise(r=>setTimeout(r,1100)); // respeita o limite de 1 consulta/segundo
+  }
+  if(_matrizMapInstance===map&&typeof mxAtualizar==='function'){try{mxAtualizar();}catch(e){}}
+}
 function mxCoordCidade(c){
   const exata=coordCidadeNorm(c.cidade,c.estado);
   if(exata)return{coord:exata,exata:true};
+  const cacheado=_geoCacheLer()[_geoChave(c.cidade,c.estado)];
+  if(cacheado)return{coord:cacheado,exata:true};
   const g=geocodeCidade(c.cidade,c.estado);
   if(!g)return null;
   // cidade sem coordenada própria: usa a capital do estado com pequeno deslocamento fixo para não sobrepor pins
@@ -11935,9 +11968,10 @@ async function initMatrizMap(){
     if(!r.exata)semExata++;
     const m=L.marker(r.coord,{icon:L.divIcon({className:'',html:'',iconSize:[10,10]})}).addTo(map);
     m.on('click',e=>mxCidadeClick(c.chave,e.originalEvent));
-    _mxMarkers[c.chave]={marker:m,coord:r.coord,cidade:c};
+    _mxMarkers[c.chave]={marker:m,coord:r.coord,cidade:c,exata:r.exata};
   });
   _matrizMapInstance=map;
+  if(semExata)mxRefinarAproximadas(map);
   const hint=document.getElementById('mx-maphint');
   if(hint)hint.innerHTML=`<i class="ti ti-click"></i> O mapa mostra só o que está filtrado. Clique num pin para ver as obras da cidade${semExata?` · ${semExata} cidade(s) posicionada(s) aproximadamente`:''}`;
   setTimeout(()=>{if(_matrizMapInstance===map)map.invalidateSize();},120);
